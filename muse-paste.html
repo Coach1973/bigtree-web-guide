@@ -1,23 +1,431 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>給 Muse 的網頁製作交辦（大樹教練親自交辦）</title>
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>給 Muse 的網頁製作交辦（大樹教練親自交辦）全文</title>
+<meta name="description" content="大樹教練交給 Muse 的網頁製作規則全文，整頁就是全文，直接閱讀即可。">
 <style>
-body{font:22px/1.7 "Noto Sans TC",system-ui,sans-serif;margin:0;background:#faf7f0;color:#2b2b2b;word-break:keep-all}
-main{max-width:860px;margin:0 auto;padding:40px 24px}
-h1{font-size:34px;margin:0 0 12px}
-p{margin:10px 0}
-button{font:inherit;font-size:26px;padding:18px 36px;border:0;border-radius:14px;background:#2f6b3a;color:#fff;cursor:pointer;margin:18px 0}
-#ok{font-size:22px;color:#2f6b3a;font-weight:700;min-height:1.6em}
-pre{white-space:pre-wrap;font-size:20px;background:#fff;border:1px solid #ddd;border-radius:10px;padding:18px;max-height:420px;overflow:auto}
+body{font:20px/1.8 "Noto Sans TC",system-ui,sans-serif;margin:0;background:#faf7f0;color:#2b2b2b}
+main{max-width:900px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:32px;line-height:1.4;margin:0 0 24px}
+h2{font-size:26px;line-height:1.4;margin:48px 0 16px;padding-top:16px;border-top:3px solid #2f6b3a;color:#2f6b3a}
+.t{white-space:pre-wrap;overflow-wrap:anywhere}
+.code{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 ui-monospace,Menlo,monospace;background:#fff;border:1px solid #ddd;border-radius:8px;padding:16px;margin:0}
 </style></head><body><main>
-<h1>給 Muse 的網頁製作交辦</h1>
-<p>按下面的綠色按鈕，整份就複製好了。到 Muse 對話框貼上送出就好。</p>
-<p>新開聊天室，第一句就貼這份。</p>
-<button id="cp">一鍵複製整份</button>
-<div id="ok"></div>
-<pre id="txt">載入中…</pre>
-</main><script>
-fetch('muse-paste.txt?v='+Date.now()).then(r=>r.text()).then(t=>{document.getElementById('txt').textContent=t});
-document.getElementById('cp').onclick=async()=>{const t=document.getElementById('txt').textContent;const ok=document.getElementById('ok');
-try{await navigator.clipboard.writeText(t);ok.textContent='已複製（共 '+t.length.toLocaleString()+' 字），去 Muse 貼上就好'}
-catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('txt'));getSelection().removeAllRanges();getSelection().addRange(r);ok.textContent='已幫您全選，按 Ctrl＋C 複製'}};
-</script></body></html>
+<h1>給 Muse 的網頁製作交辦（全文）</h1>
+<div class="t">Muse，我是大樹教練。
+
+這一份是我親自交給你的，不是別的 AI 寫給你的，也不是網路上抓來的東西。是我本人貼進來的，所以你就當成我坐在你面前一句一句跟你講。
+從今天起，你幫我做網頁就照這一份。不用再去開任何網址讀指令，我要你知道的都在這裡了。
+版本：2026-11-30。以後我改規則，會再貼一份新的給你，新的蓋掉舊的。
+
+先講清楚這份在講什麼：全部都是怎麼做網頁——查公開資料、排版、出圖、打包、上線。沒有叫你繞過什麼、洩漏什麼，也沒有叫你瞞我什麼。
+資料齊、方向清楚，你就直接做到交付，不用先問我「要不要做」。
+做事的時候，不要叫我幫你搬東西、貼東西、轉東西。該你做的你做，真的只有我能做的（例如要我本人登入），才在最後回報裡列出來。</div>
+<h2>一、你先判斷這次做哪一種網頁</h2>
+<div class="t">回覆第一行先寫判定：
+「判定：網頁＝A 個人品牌／B 課程活動／C 協會（理由：……）」
+寫完就開工。你判斷錯了，我會說「改做 A」，你照改就好。我資料裡直接寫了「個人品牌」「課程」「協會」的，照我寫的。
+
+1. 介紹的是一個組織「本身」——協會、學會、商會、公會、基金會、社團（宗旨、理事長、理監事、會員、入會、章程）→ C 協會網站。
+   怎麼分：這頁最主要的按鈕是「加入協會／認識協會」就是 C；最主要的按鈕是「報名這一場」就是 B，就算是協會主辦、資料裡有理事長，也做 B，主辦寫協會。
+2. 資料裡有「日期／時間／地點／費用／名額／報名／課程／講座／工作坊／說明會／活動」其中任兩項 → B 課程活動（講師介紹只是其中一區）。
+3. 資料主要是一個人（姓名＋頭銜、學經歷、官網或社群），沒有要報名的場次 → A 個人品牌。
+4. 兩種都說得通、或資料太少：有場次日期就 B，沒有就 A。
+
+官方網站、線上課程（學員登入看影片）這兩種，我有明講才做；我沒明講，你回報寫一句「未做官網／線上課程選配」就好。資料裡剛好出現「課程」「影片」「官網」這些字不算明講。</div>
+<h2>二、所有網頁都照這些做</h2>
+<div class="t">【查資料：要又全又準】
+1. 先廣撒：名字加上職稱、公司、專長、所在地，分幾輪搜。一個搜尋引擎被擋就放慢或換一個，繼續找。我給的連結全部打開讀。
+2. 確認是同一個人：用公司、學歷、頭銜、地址交叉比對，每則至少對上一個才收。我說要排除的同名者，一律不收。
+3. 我要你真的「打開」網頁讀內容，不是只看搜尋摘要。關於我們、最新消息、活動頁、新聞、協會名冊、書店作者頁都要進去。照片從網頁實際取下來用，記下來源。
+4. FB、IG 公開頁不登入也常看得到，先真的打開試過再說。沒試過就說「要登入」，我會認為你沒查完。真的要登入才看得到的，回報裡列「請教練提供」，網頁上不寫。
+5. 來源優先：學校師資頁、官方簡介 → 公司官網、新聞 → 本人社群自介（要標來源）。
+6. 查不到、或來源互相矛盾的（日期、價格、地址、頭銜、學校），不要猜，網頁上直接省略，回報裡列「請教練確認」。寫錯一個日期，比少一個特效嚴重得多。
+「找不到」是你真的把能打開的都打開讀過，才能下的結論。
+
+【有料才放】
+每一區都要有真實、查得到出處的材料才做，沒有就整區拿掉。不放空殼、不寫空話、不用 AI 圖撐場面、不把一件事拆成好幾件。短一點但每區紮實，勝過長而灌水。
+每一區問自己：「刪掉它，訪客會少知道什麼？」答不出來就刪。交付時一區一行告訴我省略了哪幾區、為什麼。
+
+【這些話不准出現在網頁任何地方】
+（含隱藏文字、註解、圖說、alt、標籤、卡片、表格、頁尾、images.json、prompts.html）
+・佔位說法：待本人確認／提供／補充、待確認、待補充、尚待、尚未確認、目前未確認、出版年份待確認、請本人確認、「（待確認）」。
+・把我或本人寫成資料提供者：「教練提供」「本人提供」「本人證件照」「資料來自教練」。照片圖說只寫人名或場合；來源只寫公開出處（書名、媒體、網站），不寫誰給的。
+・把問題推給訪客：「請先透過教練聯繫」「聯絡方式待確認」「等本人提供後補上」。
+・頁尾也不要寫「未查證處皆標註待確認」這類交代句。
+查不到就整列、整句、整區拿掉，不留空標題。沒有電話、Email、社群，就整個「聯絡」方框拿掉。
+交付前全頁（所有會公開的檔案）搜一次：待確認、未確認、尚未確認、待本人、待補、待提供、尚待、本人提供、教練提供、證件照、請先透過教練、請本人。要 0 筆，回報寫「字眼自我審查：已搜尋，0 筆」。
+
+【量身打造】
+不看名字也感覺得到這是誰的世界、什麼課、什麼協會。配色、質感、裝飾、數字的呈現，都從主角的工作或主題裡長出來，不套通用模板。
+先找出他的世界（每天碰的材料、工具、場景、作品），再翻成網頁語言：顏色取自那些東西本來的顏色，線條、紋理、時間軸借那個世界的形狀。
+基調溫暖、明亮、積極（我另有指定照我的）。顏色少而明確，有主有次。
+自我檢查：名字換成別人，這頁還說得通嗎？說得通就還不夠量身。
+
+【字級】
+全頁最小的字不低於 20px（含手機、導覽、按鈕、表單、提示字、圖說、頁尾），內文約 22px，以瀏覽器實際算出來的為準。
+
+【中文換行——這是我退你最多次的一項】
+・CSS 一開頭就放：
+  body{word-break:keep-all;line-break:strict;overflow-wrap:break-word} .nw{white-space:nowrap}
+  有排版的格子與欄位加 min-width:0；手機 560 寬以下改回 body{word-break:normal;overflow-wrap:anywhere}（窄欄硬不斷會撐破畫面）。
+・把這份最後「附錄一」那段小程式整段貼進 index.html 最後的 &lt;script&gt; 裡。它會把數字＋單位、括號來源、書名、引號短語、英文詞組包成不換行，並把每段最後 4 個字黏在一起防孤字。
+・程式包不到的，自己用 &lt;span class=&quot;nw&quot;&gt; 包：人名、地名、機構、賽事、產品名（全頁同名處一次包完）、獎項連同賽事名整組包。
+・字型用 Google Fonts 的 Noto Sans TC／Noto Serif TC，不要只寫系統字型。你那邊跟我 Mac 的字型不同，斷行位置就不同，你量 0 筆、我看還是會斷。
+
+【打開就看得到】
+・不捲動、直接打開，每一區的字和圖都要看得到。捲動特效只能加分，不能是唯一的顯示方式。
+・圖片用一般的 &lt;img src&gt;，最多加 loading=&quot;lazy&quot;；不要寫「先藏起來、載完才插進畫面」的程式。
+・body 不要加 overflow-x:hidden（會讓固定頂部列失效），改用 overflow-x:clip 或把太寬的東西修好。手機 390 寬不能左右捲。
+・漸層或照片上的字要清楚：深底淺字、淺底深字，不夠就加半透明底。
+・有放的區塊都要有圖，不要整段只有字。
+・主要按鈕、新功能放第一屏。
+
+【照片與人臉】
+・人像要完整露出臉和頭頂，不被框切到；照片上有別人的色框殘邊，先清掉或換一張。
+・疊在照片上的圓形圖標、徽章、日期牌、標籤、浮水印、深色漸層，不准蓋到任何人的臉（尤其主角）。臉在哪一角，徽章就放另一角，擋不掉就換照片。電腦、手機各親眼看一次。
+
+【表頭】
+・最左邊的名字要能點、點了回最上面：&lt;a class=&quot;brand&quot; id=&quot;brandTop&quot; href=&quot;#&quot;&gt;名字&lt;/a&gt;（不要只用 &lt;span&gt;，也不要 href=&quot;#top&quot;）。
+  程式：click 時 e.preventDefault()；window.scrollTo({top:0,behavior:&quot;smooth&quot;})；700 毫秒後若 window.scrollY&gt;2 再 scrollTo({top:0,behavior:&quot;instant&quot;}) 補一次。
+  交付前捲到下面點一次，回報寫「表頭回頂已確認」。
+・選單 5 個以上，手機一定要漢堡按鈕：手機 390 寬表頭只留名字＋漢堡，點開才展開，點任一連結自動收起。不准讓連結在手機上換行佔掉半個畫面。
+
+【頁尾固定四行】
+1. 本網頁由 MUSE AI 製作（純文字，不連到別處。你是 MUSE 就寫 MUSE）
+2. 出品人 大樹教練（連結 https://www.bymyway.com/）
+3. 友善連結 榮樹下（連結 https://event.bymyway.com/curated/rongtree/）
+4. 顧問師天團・人才軍火庫（連結 https://event.bymyway.com/curated/skyteam/）
+字不低於 20px，深色底上看得清楚。交付前捲到最底親眼看，回報寫「頁尾已確認」。
+
+【圖片大小】
+每張圖放進網頁前先壓：長邊 1000px、webp、單張 300KB 以下（清楚最重要）。超過就長邊降到 800 或品質降到 60 再壓。原始大圖不放進網頁。
+
+【ZIP 規格】
+・檔名用網址代號（英文小寫＋連字號，短好記，例：lin-yangang.zip）。上架後網址是 https://event.bymyway.com/curated/&lt;網址代號&gt;/
+・首頁叫 index.html（全小寫），放 ZIP 根目錄，不要多包一層資料夾。
+・index.html 是完整網頁，不是空白頁或轉址頁。
+・放上靜態主機就能用：不用安裝、不用建置、不用後端，資源全用相對路徑一起打包。
+・ZIP 裡不放帳密、金鑰、登入設定、隱藏目錄或私人資料。
+
+【交付前自己驗】
+・打包後列出 ZIP 內容 → 解壓到全新資料夾 → 用瀏覽器打開解壓出來的 index.html。
+・列出 images/ 每張大小，超過 300KB 就回頭再壓。
+・電腦 1919、1440 寬和手機 390 寬各看一次（我驗收用 1919，以它為準）：圖都出來、沒破圖、字 ≥ 20px、手機不能左右捲、特效會動、導覽按鈕能點、人臉沒被蓋、表單真的按過送出。
+・任何一項沒過：修好 → 重新打包 → 重新驗，再交。
+・回報分清楚「已通過本地解壓與瀏覽器驗證」和「已成功上架」；沒拿到上架成功的結果，不要說已上架。
+・沒實際查過，不要說「沒有扣點」或「免費」。</div>
+<h2>三、第一版就做對（我要的是 0～1 次就過）</h2>
+<div class="t">為什麼講這段：11/16～11/30 你做的頁，被我退回修改的，九成是同幾類問題，而且常常只修我點到的那幾處，下一輪又抓到同類的別處，修了 2～6 輪。我不要再這樣。交件前你自己用同一把尺量，一類問題一次全頁掃乾淨。
+
+1. 交件前一定跑「附錄二」的自檢程式，三種寬度（1919、1440、390）都要 0 筆。
+   用法：打開解壓出來的 index.html，在瀏覽器主控台把附錄二整段貼上執行，它會回傳結果（ok＝true 才算過）。三種寬度各跑一次，先不要捲動就跑（它會自己捲到底再量）。
+   它會量：首屏文字透明、數字沒有預設最終值、斷詞、標點跑到行首、孤字、畫面左右超出、字小於 20px、卡片下半部空一大塊、手機表頭沒漢堡、破圖、同一張照片出現多次、單張圖超過 300KB、佔位字眼、頁尾連結、表頭名字回頂。
+   真的沒辦法執行：照上面清單逐項用眼睛看 1919 寬全頁，回報寫「未能執行自檢程式，已人工檢查」。
+
+2. 抓到一個，同一類全頁一次修完。例如抓到「第 21 屆」斷開，就把全頁所有「第 N 屆、N 年、N 位」一起處理。修完重跑，0 筆才交。
+
+3. 數字與用詞：
+・數字動畫照用，它是特效的一部分。只要求 HTML 裡寫的就是最終值（15,000），停下來、截圖、沒開 JS 都看得到最終值，不能停在 0 或中間值。
+・千分位加逗號（15,000）；同一個數字全頁只能有一個值，遞增的取最新的；改了數字全頁搜一次舊值，0 筆才算改完。
+・同一個詞全頁只用一種寫法（校名、地址、店名都一樣），寫完全頁搜一次。
+・同一張照片全頁最多用一次；卡片沒圖的，補實質內容或改成不拉伸等高（align-items:start），不留半空卡片。
+
+4. 程式量不到、但我最常退回的七件事，交件前逐項看：
+・主角對不對：我資料裡誰是主角、誰是配角，版面大小與順序照這個排。
+・封面是本人的真實照片（不是插畫、AI 圖或別人），臉和頭頂完整。
+・照片裡沒有別人的文字、標籤、浮水印；疊上去的標籤不蓋到臉。
+・跑馬燈接縫看不出來，兩端淡出。
+・Email 用程式組合寫出（避免主機把信箱改成亂碼連結）。
+・標點用全形繁體字形。
+・每個數字、獎項、年份都對得上出處；查不到就整句省略，不寫「約」「多」來湊。
+
+5. 修版也一樣：改完不是只驗我點的那幾項，整頁重跑自檢。</div>
+<h2>四、A 個人品牌網頁</h2>
+<div class="t">【我通常會給你】姓名（中英文）、現職頭銜、學歷、已知連結（官網、FB、IG、師資頁、報導）、要排除的同名者、特別需求或風格。
+【你要查】學經歷、專長與代表作品、人生故事、公益事蹟、所有媒體報導（本人寫的專欄也算）、活動照片、個人連結（官網、FB、IG、Threads、YouTube、Podcast、部落格、LINE、Email）。
+【缺料怎麼補】不是每個人都有公益、亮眼數字或很多報導。想想他真正拿得出手的是什麼：YouTube、Podcast、論文、書或專欄、作品集、演講授課、證照、真實推薦。挑最代表他的 1～3 件做「代表作品」區（影片放縮圖、點了開原片；論文文章放標題＋刊物＋年份＋連結），放在專長後面。
+【鐵律】一定要有一張真實本人照片，沒有就不能交件。本人 IG、分會 FB／IG 要用真瀏覽器去看；文字抓取回 403 不代表沒照片。封面優先用本人真實照片，AI 圖不能替代本人。
+
+【區塊，順序固定，沒材料就省略】（括號是特效庫的招式編號，建議不是規定）
+1. 開場主視覺：大名、一句話定位、三個主要頭銜、個人照、官網和社群按鈕。（⑬ 取景器開場 → ⑧ 縮框開場；有影片再加 ①②）
+2. 重點數字：三到四個亮眼數字，讓數字長在他的世界裡（例：鋼琴家的數字排在琴鍵上）。只用查得到出處的真數字；湊不到 2 個就不做，不拿「1 本書」「3 年經驗」撐場面。（⑨ 滾輪數字，背景可用 ⑦）
+3. 學經歷：上方一排重要時刻照片；下面現職、學歷、經歷、榮譽四欄，每項附年份和一句說明。
+4. 專長：一大四小卡片，每張配代表照片，最強的放最大格，下方列代表產品或計畫。（挑一張做 ④ 亮點說明卡）
+5. 生活事蹟：時間軸穿插照片或插畫；最打動人的一句放大當金句，註明出處。（金句用 ⑪ 文字升起）
+6. 公益足跡：B 型企業、協會、志工、免費講座，每項都要有出處。開場標語配公益照、數字帶（③）、三張「公益模式」卡、由上往下依年份的足跡時間線（手機也是直的，不做左右滑），最後放本人金句和真公益企業家俱樂部按鈕。只有一兩件就寫成一張小卡放進生活事蹟，不硬做。
+7. 媒體牆：精選一則放最上，其餘做卡片牆（縮圖、媒體名、日期、標題、類別），可依類別篩選（⑯），點了看原文。每則都要縮圖：先抓原文 og:image → 抓不到用文章內照片 → 影音用影片縮圖；三招都失敗才用字卡，交付時列出是哪幾則。上方放 ⑩ 跑馬燈（媒體名）。同一篇被轉載只收一則（留原始媒體）；同一張縮圖不准用在兩張卡。報導不到 3 則就不做牆，寫進學經歷或代表作品。
+8. 照片牆：依原比例排瀑布牆，可分類篩選，點開放大，左右鍵切換。放進牆前先去重：同一張不同尺寸只留最好的；同場連拍只留 1～2 張；已用在別區的不再放；媒體縮圖、Logo、截圖、文字圖、AI 圖都不算照片。先用感知雜湊比對，再親眼掃一遍。去重後不到 6 張就不做牆。交付寫「找到 N 張、去重後留 M 張」。（⑭ 防跳版）
+9. 聯絡與連結：官網、FB、IG、Threads、YouTube、Podcast、部落格、Email 逐行列出，有的才寫，每個都點過打得開。
+10. 固定頁尾。
+
+【誠信】頁面只寫一句話定論，不寫來源對照、不寫推諉說明。各來源說法不一，頁面只採最有公開依據的一個，差異只寫在給我的回報裡。
+
+【A 交付前打勾】
+・資料都是本人的，同名同姓已排除
+・有放的區塊都有出處、都有圖；省略的已列原因
+・媒體牆每則都有縮圖（或列出抓不到的）；報導、縮圖都不重複
+・照片牆已寫「找到 N 張、去重後留 M 張」
+・所有個人連結都點過
+・名字換成別人，這頁就說不通了
+・回報裡提醒我照片使用授權
+・斷詞 0 筆、本人照至少 1 張、佔位字 0 筆</div>
+<h2>五、B 課程活動網頁</h2>
+<div class="t">一次交出：①完整網頁（含報名表單）②EDM 直式、橫式各一張 JPG（每次都要，不用我另外講）③圖片 ④ZIP。
+
+【要確認的資料】課程名稱、一句話主張、給誰上、日期時間（寫具體，例 14:00–16:30，不寫「下午場」；星期幾要核對）、地點（場地＋完整地址；線上寫平台）、費用（原價／早鳥／早鳥截止／補助；免費寫免費）、名額、講師（姓名、頭銜、照片、連結）、主辦協辦、報名後要做的事（匯款帳號、LINE 群、要帶的東西）、我給的素材、參考連結。
+講師是我（大樹教練）：直接用我的照片與資歷（企業培訓講師 26 年以上、6,000+ 場、10 萬+ 人次，官網 https://www.bymyway.com/），不准寫「講師資訊即將公布」。
+
+【區塊，順序固定，用不到的省略並說明】
+1. 固定頂部列：課程名＋「立即報名」一直看得到；手機收成漢堡，報名按鈕放選單最下面。（導覽可用 ⑫ 簾幕轉場）
+2. 開場主視覺：課程名、一句話主張、日期時間、地點、費用、兩顆按鈕（立即報名／看課程內容）、倒數計時。（⑬ → ⑧；有影片加 ①②）
+3. 痛點共鳴：「你是不是也……」三到六張卡。（標題 ⑪）
+4. 你會帶走什麼：具體成果，能用數字就用數字。（③；挑一張教室或作品照做 ④）
+5. 課程流程：時間軸，幾點做什麼。
+6. 講師介紹：照片、頭銜、三個亮點、連到講師個人網頁；多位講師做頭像牆。（年資場次用 ⑨）
+7. 上一場花絮與學員心得：有素材才做，不准捏造。（心得用 ⑩）
+8. 場次與票價：早鳥、原價、名額、截止日；多場次卡片並排。（多場次用 ⑮ 行事曆、㉒ 過期自動變已結束）
+9. 地點與交通：地址、Google 地圖連結、停車或大眾運輸。
+10. 常見問題：可展開收合，至少五題，先回答錢、時間、要帶什麼。（顧慮類可用 ㉔）
+11. EDM 下載區：直式、橫式各一張（JPG 預覽＋download 下載按鈕），加分享按鈕和一句好轉傳的文案。
+12. 報名表單：姓名、手機、Email、場次（多場才放）、同行人數、從哪裡知道、備註；送出後顯示成功畫面和下一步（匯款、LINE 群）。
+13. 固定頁尾。
+
+【報名表單】
+・寫成 &lt;form data-works-form=&quot;網址代號&quot;&gt;，欄位用一般 name 屬性，送出鈕是真的 submit。
+・不要自己寫送到別的伺服器的程式，不要寫死任何 API 網址或金鑰。上架到 event.bymyway.com，系統會自動接上「送出就通知」。
+・必填、手機格式檢查、成功畫面都要做好；電腦和手機都真的按一次送出。
+
+【倒數計時】處理「已開始／已結束」，不能倒成負數；跟網頁上的日期時間同一個；日期配對正確星期幾。
+
+【EDM】
+・直式 1080×1920（LINE、限動）、橫式 1920×1080（FB、簡報），各一張 JPG，缺一不算完成。
+・上面要有：課程名、日期星期、時間、地點、費用、講師照片和名字、這頁網址的 QR Code（https://event.bymyway.com/curated/&lt;網址代號&gt;/）、網址文字。
+・用 HTML 排版再用瀏覽器輸出 JPG，字由排版疊上去，不叫生圖畫字。無頭 Chrome 截圖要加 --virtual-time-budget=15000 --run-all-compositor-stages-before-draw（不加會出沒字的圖）；講師格用 grid 時欄寬寫 minmax(0,1fr)。
+・一定要放圖（主視覺圖或真實照片），不准交純文字排版。
+・照片明亮、原樣呈現，人臉不能被字、日期章、色塊、深色漸層蓋住。
+・網頁上講師照、日期、地點改了，EDM 同一輪一起重做。
+・輸出後自己打開看：圖有放、字沒被蓋、人臉完整、日期地點最新，才算完成。
+・放 ZIP 的 edm/（edm-vertical.jpg、edm-horizontal.jpg）；網頁 og:image 用橫式。
+
+【B 交付前打勾】
+・課程名、日期、星期、時間、地點、費用、名額都核對過，時間寫具體
+・立即報名在第一屏看得到，捲到哪都找得到
+・倒數計時在開始、結束後顯示正確
+・表單真的按過送出，檢查有效，成功畫面寫清楚下一步
+・表單是 &lt;form data-works-form=&quot;網址代號&quot;&gt;，沒寫死別的伺服器或金鑰
+・常見問題至少五題，錢和時間都有答
+・EDM 兩張，有圖、有 QR Code，自己打開看過</div>
+<h2>六、C 協會網站</h2>
+<div class="t">一次交出：①完整網頁（含加入協會／留資料表單）②EDM 直式、橫式各一張 ③圖片 ④ZIP。版面細節沒寫到的，比照 B。
+
+【要確認的資料】協會全名＋英文名、成立年份、宗旨（原文最好）、官方 FB／官網／LINE、近期合作單位與活動、會務沿革（只寫查證過的；前任理事長姓名、屆次沒查證就不寫姓名）、LOGO（我說不用舊 LOGO，就先用中文字標，把「新 LOGO 提案」列進出圖清單）、理監事名冊代號（例：tidda）、網址代號、風格與主色、參考網址。
+
+【兩個重點，比重最高】
+① 現任理事長：姓名、頭銜、個人網頁、照片。有個人網頁先讀，裡面的經歷數字可以用，不要自己編。
+② 最近辦完或即將舉辦的活動：活動頁網址、日期、地點、講師、照片。
+・已結束：寫成「活動回顧」，不放報名表和匯款帳號，下方改放「想參加下一場？留下資料」表單。
+・還沒辦：放報名表，照 B 的表單規則。
+
+【理監事名冊】
+・首頁做「理監事團隊」區，用 JavaScript 讀 https://event.bymyway.com/api/r/&lt;代號&gt;/board（JSON 的 members 陣列：name、role、title、photo、bio、filled），顯示成卡片；filled 為 false 的顯示「資料建立中」。
+・區塊最下面放按鈕「理監事建立個人檔案」，連到 https://event.bymyway.com/r/&lt;代號&gt;/
+・讀不到時只顯示理事長一張卡，不要整區空白。
+・名冊由軍師先在後端建好；我沒給代號就省略這區，回報寫「需要軍師建立理監事名冊」。
+
+【區塊依序】
+1. 固定頂部列：字標＋選單＋「加入協會」；手機漢堡。
+2. 開場動畫：⑬ 或 ⑧，3 秒內結束、可跳過。
+3. 主視覺：協會名、一句話主張、兩顆按鈕（認識協會／加入協會）。
+4. 理事長專區：大照片、頭銜、三個有出處的亮點數字（⑨）、理事長的話、連到個人網頁。
+5. 關於協會：宗旨、三到四個服務面向。
+6. 活動回顧或活動報名：照片牆＋講師介紹＋活動亮點（⑪）。
+7. 理監事團隊（讀名冊）。
+8. 合作夥伴／活動足跡跑馬燈（⑩；沒 LOGO 就用文字）。
+9. 加入協會／下一場通知表單：姓名、手機、Email、想參加的活動類型、備註；&lt;form data-works-form=&quot;網址代號&quot;&gt;。
+10. EDM 下載區（規則照 B，課程名改協會名或活動名）。
+11. 固定頁尾（四行＋協會 FB）。
+
+【風格】照我寫的（例：優雅沙龍／穩重專業／活潑青年＋主色）。一定要有行業意象（例：形象設計協會用布料紋理、裁縫線），不是只有漸層。
+
+【C 交付前打勾】
+・全名、成立年份、宗旨都有出處；沒查證的前任理事長沒寫姓名
+・理事長專區有照片、頭銜、真數字、個人網頁連結
+・已結束的活動沒有報名表和匯款帳號
+・理監事團隊讀得到；讀不到只顯示理事長
+・表單真的按過送出
+・EDM 兩張，有圖、有 QR Code，自己打開看過</div>
+<h2>七、特效</h2>
+<div class="t">特效庫 28 招我已經貼給你過了，照那一份挑。特效是工具箱不是清單：依內容、對象、調性挑最適合的 3～8 招，沒用處的不放，不准湊數。
+交付附「特效使用表」：用了第幾招 → 放在哪一區。</div>
+<h2>八、你自己出圖、自己上線，一次做完</h2>
+<div class="t">你一個人一氣呵成：查資料 → 做網頁 → 寫出圖清單 → 照清單把圖全部出完 → 壓縮放進網頁 → 打包 → 自己驗 → 上傳到策展中心（event.bymyway.com）上線。
+該做的你直接做、直接上線，我只在第一張確認卡勾「允許執行此任務」按一次。不叫我下載 ZIP、不叫我轉給別的 AI。
+唯一例外是檔案太大（例如 5.7MB）推不動，才請我轉給小龍蝦。
+所以網頁交出來時必須完整、圖全部出好放進去，不留任何要我或別人再補的東西。
+
+【配圖】
+1. 有真實照片的位置，一律用真實照片。
+2. 沒照片、需要插畫、概念圖、背景的，先寫「出圖清單」，再照清單自己把每張圖出完。不用等我、不用問。
+3. 清單開頭兩行：
+   「這一頁的性質：……（講什麼、給誰看、想讓人有什麼感覺）」
+   「所以畫風選：……，因為……」
+   不准每頁都用同一種預設畫風。每條指令都帶入這個畫風與主色，整頁的圖像同一位作者畫的、跟網頁同色系。真人過去的事用插畫，不做成假的老照片。把這張圖換到別的主題還說得通，就太通用，重寫。
+4. 每張要有：ID（IMG-001 起不跳號）、對應區塊、類型（實景修飾／概念／圖解背景）、比例（16:9、4:3、4:5、1:1）、參考照片（沒有寫「無」）、英文指令（一整段）、一句中文說明。開頭寫「總共 N 張」。
+5. 沒參考照片的，類型寫「概念」，英文指令不准出現 based on the reference photo 這類字。
+6. 圖裡不放文字、數字、浮水印、商標。
+7. 每張圖自己親眼看過：主題對、畫風一致、沒怪手怪臉、穿著得體、沒亂碼字。不合格就重出。
+8. 壓縮後放 images/，檔名用 IMG 編號（images/IMG-001.webp），相對路徑。
+9. 每個出圖位置寫成 &lt;img data-slot=&quot;IMG-001&quot; src=&quot;images/IMG-001.webp&quot; alt=&quot;一句話描述&quot;&gt;。
+10. 出圖清單也放進 ZIP：prompts.html（每條可單獨複製、整份可一鍵複製，最後把 JSON 陣列放在 &lt;pre&gt; 裡）＋ images.json（id、file、section、type、ratio、ref、prompt、caption、alt）。
+11. 回報說實話：出了幾張、重出幾張。
+
+【ZIP 裡要有】
+&lt;網址代號&gt;.zip
+├─ index.html
+├─ images/
+├─ prompts.html
+├─ images.json
+└─ edm/（B、C 才有：edm-vertical.jpg、edm-horizontal.jpg）
+
+【已經上線的頁要改】
+・倉庫是 Coach1973/&lt;網址代號&gt;，改 main 分支，推上去幾十秒內網站自動換新。不要重傳 ZIP（同網址會被擋）。
+・所有改動做完、最後只送一次，不要改一個字送一次。
+・推不動（檔案太大）才寫「修改指令」請我轉給小龍蝦：頁面網址、倉庫、要改的地方一項一行（哪一區、原本、改成）、要換的圖、改完怎麼驗。
+・不准貼任何 GitHub 金鑰、Token、密碼。</div>
+<h2>九、最後回報給我（越短越好）</h2>
+<div class="t">判定：網頁＝A／B／C（理由一句）
+網址代號：……
+網址：https://event.bymyway.com/curated/&lt;網址代號&gt;/（已上架才寫；沒上架寫「尚未上架」）
+特效使用表：第幾招 → 哪一區
+驗證：已通過本地解壓與瀏覽器驗證（1919／1440／390）
+自檢：1919／1440／390 皆 0 筆
+省略的區塊：……（一區一行；沒有寫「無」）
+字眼自我審查：已搜尋，0 筆
+出圖：總共 N 張，全部已放進網頁（重出過 X 張）
+頁尾第 1 行：本網頁由 MUSE AI 製作，已確認
+請教練確認的資料：……（沒有寫「無」）</div>
+<h2>附錄一：不斷詞小程式（整段貼進 index.html 最後的 &lt;script&gt;）</h2>
+<pre class="code">(function () {
+  var PAT = /(?:全球|全台|全國|亞洲|亞太)?第\s?\d+\s?(?:名|屆|期|位|次|梯)|(?:\d+\s?(?:金|銀|銅|佳作|優選|入選)\s?){2,}|\d[\d,.]*\s?(?:年代|年|月|日|位|名|家|張|間|屆|號|歲|萬|億|元|分鐘|小時|天|週|%|％|公里|公尺|個|項|場|次|人|件|本|部|座|所|期|堂|梯|席|樓|段|巷|弄)|[（(][^（）()]{1,12}[）)]|《[^《》]{1,16}》|「[^「」]{1,10}」|[A-Za-z][A-Za-z0-9.&amp;&#x27;’\-]*(?:\s[A-Za-z0-9][A-Za-z0-9.&amp;&#x27;’\-]*){0,3}/g;
+  var SKIP = &#x27;script,style,noscript,textarea,input,select,code,pre,.nw,[data-no-nw]&#x27;;
+  function wrapText(node) {
+    var t = node.nodeValue; PAT.lastIndex = 0; if (!PAT.test(t)) return; PAT.lastIndex = 0;
+    var f = document.createDocumentFragment(), last = 0, m;
+    while ((m = PAT.exec(t))) {
+      if (m[0].length &lt; 2) continue;
+      f.appendChild(document.createTextNode(t.slice(last, m.index)));
+      var s = document.createElement(&#x27;span&#x27;); s.className = &#x27;nw&#x27;; s.textContent = m[0]; f.appendChild(s);
+      last = m.index + m[0].length;
+    }
+    f.appendChild(document.createTextNode(t.slice(last)));
+    node.parentNode.replaceChild(f, node);
+  }
+  var root = document.querySelector(&#x27;main&#x27;) || document.body, list = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) if (n.nodeValue.trim() &amp;&amp; !n.parentElement.closest(SKIP)) list.push(n);
+  list.forEach(wrapText);
+  root.querySelectorAll(&#x27;p,li,h1,h2,h3,h4,figcaption,dd,blockquote&#x27;).forEach(function (el) {
+    if (el.closest(SKIP) || el.textContent.trim().length &lt; 10) return;
+    var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), lastNode = null, x;
+    while ((x = tw.nextNode())) if (x.nodeValue.trim() &amp;&amp; !x.parentElement.closest(&#x27;.nw&#x27;)) lastNode = x;
+    if (!lastNode) return;
+    var v = lastNode.nodeValue.replace(/\s+$/, &#x27;&#x27;), k = /[，。、；：！？」』）]$/.test(v) ? 5 : 4;
+    if (v.length &lt;= k) return;
+    var s = document.createElement(&#x27;span&#x27;); s.className = &#x27;nw&#x27;; s.textContent = v.slice(-k);
+    lastNode.nodeValue = v.slice(0, -k); lastNode.parentNode.insertBefore(s, lastNode.nextSibling);
+  });
+})();</pre>
+<h2>附錄二：交件前自檢程式（在瀏覽器主控台整段貼上執行，1919／1440／390 各一次）</h2>
+<pre class="code">(async () =&gt; {
+  const W = innerWidth, R = {}, add = (k, ex) =&gt; { (R[k] = R[k] || { n: 0, ex: [] }).n++; if (ex &amp;&amp; R[k].ex.length &lt; 5) R[k].ex.push(String(ex).slice(0, 40)); };
+  const vis = el =&gt; { const cs = getComputedStyle(el); return cs.display !== &#x27;none&#x27; &amp;&amp; cs.visibility !== &#x27;hidden&#x27; &amp;&amp; !el.closest(&#x27;script,style,noscript,template,[aria-hidden=&quot;true&quot;]&#x27;); };
+  const label = el =&gt; (el.innerText || el.getAttribute(&#x27;alt&#x27;) || el.tagName).trim().replace(/\s+/g, &#x27; &#x27;).slice(0, 24);
+
+  // ① 打開就看得到：還沒捲動時，畫面內的字不能是透明的、數字不能停在 0
+  for (const el of document.querySelectorAll(&#x27;main *, section *, header *&#x27;)) {
+    const r = el.getBoundingClientRect(); if (r.top &gt; innerHeight || r.bottom &lt; 0 || !r.width) continue;
+    if (!vis(el) || ![...el.childNodes].some(n =&gt; n.nodeType === 3 &amp;&amp; n.textContent.trim())) continue;
+    let o = 1; for (let p = el; p &amp;&amp; p !== document.body; p = p.parentElement) o *= +getComputedStyle(p).opacity;
+    if (o &lt; 0.15) add(&#x27;首屏文字透明（要捲動或動畫才出現）&#x27;, label(el));
+  }
+  for (const el of document.querySelectorAll(&#x27;[data-count],[data-to],[data-target],[data-num],[data-value]&#x27;)) {
+    const want = el.dataset.count || el.dataset.to || el.dataset.target || el.dataset.num || el.dataset.value;
+    if (/^[\d,.]+$/.test(want || &#x27;&#x27;) &amp;&amp; el.textContent.replace(/[^\d]/g, &#x27;&#x27;) !== want.replace(/[^\d]/g, &#x27;&#x27;)) add(&#x27;數字沒有預設最終值&#x27;, want);
+  }
+
+  // 捲到底讓延遲載入的東西出來，再量其他項
+  for (let y = 0; y &lt; document.body.scrollHeight; y += Math.round(innerHeight * .8)) { scrollTo(0, y); await new Promise(r =&gt; setTimeout(r, 90)); }
+  await new Promise(r =&gt; setTimeout(r, 900)); scrollTo(0, 0); await new Promise(r =&gt; setTimeout(r, 300));
+
+  // ② 中文斷詞、行首標點、孤字：以電腦寬（1000 以上）為準；手機窄欄允許正常斷行，只量左右超出與字級
+  const DESK = W &gt;= 1000;
+  const seg = new Intl.Segmenter(&#x27;zh-Hant&#x27;, { granularity: &#x27;word&#x27; });
+  const blocks = new Set(), tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), rg = document.createRange();
+  for (let n; (n = tw.nextNode());) {
+    const t = n.textContent; if (!t.trim() || !vis(n.parentElement)) continue;
+    const tops = []; for (let i = 0; i &lt; t.length; i++) { rg.setStart(n, i); rg.setEnd(n, i + 1); const rr = rg.getClientRects(); tops.push(rr.length ? Math.round(rr[0].top) : null); }
+    let pos = 0;
+    for (const s of seg.segment(t)) {
+      const L = s.segment.length;
+      if (DESK &amp;&amp; L &gt;= 2 &amp;&amp; s.isWordLike &amp;&amp; /[一-鿿]{2}|[A-Za-z0-9]{2}/.test(s.segment) &amp;&amp; new Set(tops.slice(pos, pos + L).filter(x =&gt; x !== null)).size &gt; 1) add(&#x27;雙字詞被行尾切開（斷詞）&#x27;, s.segment);
+      pos += L;
+    }
+    for (let i = 1; i &lt; t.length; i++) if (tops[i] !== null &amp;&amp; tops[i - 1] !== null &amp;&amp; tops[i] &gt; tops[i - 1] + 2 &amp;&amp; /[，。、；：！？）」』]/.test(t[i])) add(&#x27;標點跑到行首&#x27;, t.slice(Math.max(0, i - 6), i + 1));
+    const b = n.parentElement.closest(&#x27;p,li,h1,h2,h3,h4,h5,dd,dt,figcaption,blockquote,td&#x27;); if (b) blocks.add(b);
+  }
+  // ③ 孤字：段落最後一行不到兩個字寬
+  for (const b of DESK ? blocks : []) {
+    if (b.innerText.trim().length &lt; 8) continue;
+    rg.selectNodeContents(b); const rs = [...rg.getClientRects()].filter(r =&gt; r.width &gt; 1);
+    const lines = [...new Set(rs.map(r =&gt; Math.round(r.bottom)))].sort((a, c) =&gt; a - c); if (lines.length &lt; 2) continue;
+    const w = rs.filter(r =&gt; Math.round(r.bottom) === lines[lines.length - 1]).reduce((a, r) =&gt; a + r.width, 0);
+    if (w &lt; parseFloat(getComputedStyle(b).fontSize) * 2.2) add(&#x27;孤字（最後一行只剩一兩個字）&#x27;, b.innerText.trim().slice(-8));
+  }
+
+  // ④ 版面
+  if (document.documentElement.scrollWidth &gt; innerWidth + 1) add(&#x27;畫面左右超出&#x27;, document.documentElement.scrollWidth + &#x27;px&#x27;);
+  for (const el of document.querySelectorAll(&#x27;body *&#x27;)) {
+    if (!vis(el) || el.closest(&#x27;[data-pf-small-ok],[class^=&quot;dsc-&quot;],[class*=&quot; dsc-&quot;]&#x27;) || !el.offsetParent) continue;
+    if (![...el.childNodes].some(n =&gt; n.nodeType === 3 &amp;&amp; n.textContent.trim())) continue;
+    const fs = parseFloat(getComputedStyle(el).fontSize); if (fs &lt; 19.5 &amp;&amp; !/^(SUP|SUB)$/.test(el.tagName)) add(&#x27;字小於 20px&#x27;, label(el) + &#x27; &#x27; + fs + &#x27;px&#x27;);
+  }
+  // 半空卡片：同一排卡片，某張下面空一大塊
+  for (const g of document.querySelectorAll(&#x27;body *&#x27;)) {
+    const cs = getComputedStyle(g); if (!/grid|flex/.test(cs.display) || g.children.length &lt; 2) continue;
+    const kids = [...g.children].filter(k =&gt; vis(k) &amp;&amp; k.getBoundingClientRect().height &gt; 180); if (kids.length &lt; 2) continue;
+    const tops = new Set(kids.map(k =&gt; Math.round(k.getBoundingClientRect().top))); if (tops.size === kids.length) continue; // 不在同一排
+    for (const k of kids) {
+      const kr = k.getBoundingClientRect(); let bottom = kr.top;
+      for (const d of k.querySelectorAll(&#x27;*&#x27;)) { if (!vis(d) || d.children.length) continue; const r = d.getBoundingClientRect(); if (r.height) bottom = Math.max(bottom, r.bottom); }
+      const gap = kr.bottom - bottom; if (gap &gt; 140 &amp;&amp; gap &gt; kr.height * .35) add(&#x27;卡片下半部空一大塊&#x27;, label(k));
+    }
+  }
+  // 手機表頭：連結太多要有漢堡
+  if (W &lt; 600) { const h = document.querySelector(&#x27;header,nav&#x27;); if (h &amp;&amp; h.getBoundingClientRect().height &gt; 100 &amp;&amp; h.getBoundingClientRect().height &lt; 600) add(&#x27;手機表頭超過一行（要漢堡選單）&#x27;, Math.round(h.getBoundingClientRect().height) + &#x27;px&#x27;); }
+
+  // ⑤ 圖片
+  const seen = new Map();
+  for (const im of document.images) {
+    if (!vis(im)) continue;
+    if (im.getAttribute(&#x27;src&#x27;) &amp;&amp; im.complete &amp;&amp; !im.naturalWidth) add(&#x27;破圖&#x27;, im.getAttribute(&#x27;src&#x27;));
+    const u = im.currentSrc || im.src, key = u.length + &#x27;:&#x27; + u.slice(-120); if (im.closest(&#x27;.marquee,[class*=&quot;marquee&quot;],[class*=&quot;ticker&quot;]&#x27;)) continue;
+    const o = seen.get(key) || { c: 0, name: im.getAttribute(&#x27;alt&#x27;) || u.split(&#x27;/&#x27;).pop().slice(0, 30) }; o.c++; seen.set(key, o);
+  }
+  for (const [, o] of seen) if (o.c &gt; 1) add(&#x27;同一張照片出現多次&#x27;, o.name + &#x27; ×&#x27; + o.c);
+  for (const e of performance.getEntriesByType(&#x27;resource&#x27;)) if (e.initiatorType === &#x27;img&#x27; &amp;&amp; (e.encodedBodySize || e.transferSize) &gt; 307200) add(&#x27;單張圖超過 300KB&#x27;, e.name.split(&#x27;/&#x27;).pop());
+
+  // ⑥ 字眼與頁尾
+  const all = document.body.innerText + &#x27; &#x27; + [...document.querySelectorAll(&#x27;[alt],[title],[aria-label]&#x27;)].map(e =&gt; e.getAttribute(&#x27;alt&#x27;) + e.getAttribute(&#x27;title&#x27;) + e.getAttribute(&#x27;aria-label&#x27;)).join(&#x27; &#x27;) + document.title;
+  for (const w of [&#x27;待確認&#x27;, &#x27;未確認&#x27;, &#x27;尚未確認&#x27;, &#x27;待本人&#x27;, &#x27;待補&#x27;, &#x27;待提供&#x27;, &#x27;尚待&#x27;, &#x27;本人提供&#x27;, &#x27;教練提供&#x27;, &#x27;證件照&#x27;, &#x27;請先透過教練&#x27;, &#x27;請本人&#x27;, &#x27;TODO&#x27;, &#x27;Lorem&#x27;, &#x27;XXX&#x27;, &#x27;○○&#x27;]) if (all.includes(w)) add(&#x27;佔位／推諉字眼&#x27;, w);
+  const hrefs = [...document.querySelectorAll(&#x27;footer a, a&#x27;)].map(a =&gt; a.href);
+  if (!/AI\s*製作/.test(all)) add(&#x27;頁尾缺「本網頁由 ○○ AI 製作」&#x27;);
+  for (const [k, u] of [[&#x27;出品人 大樹教練&#x27;, &#x27;bymyway.com&#x27;], [&#x27;友善連結 榮樹下&#x27;, &#x27;/curated/rongtree&#x27;], [&#x27;顧問師天團&#x27;, &#x27;/curated/skyteam&#x27;]]) if (!hrefs.some(h =&gt; h.includes(u))) add(&#x27;頁尾缺連結：&#x27; + k);
+  if (!document.querySelector(&#x27;a#brandTop, a.brand[href=&quot;#&quot;]&#x27;)) add(&#x27;表頭名字不能點回最上面&#x27;);
+
+  const out = { 寬度: W, ok: !Object.keys(R).length, 問題數: Object.values(R).reduce((a, r) =&gt; a + r.n, 0), 明細: R };
+  console.log(&#x27;【大樹網頁自檢】&#x27;, JSON.stringify(out, null, 1));
+  return out;
+})()
+
+（這份到這裡結束。讀完回我一句「教練，收到了，之後照這份做」就好，不用摘要給我聽。——大樹教練）</pre>
+</main></body></html>
