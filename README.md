@@ -6,3 +6,6 @@
 - AI 入口：go.txt → 種類模組（a-brand / b-course / c-assoc）→ effects.txt → deliver-tava / deliver-muse
 - 選配 SOP（教練明講才讀）：opt-official-site.txt、opt-online-course.txt
 - 起因：教練要一行指令讓 TAVA、MUSE 自己判斷「我是誰、做哪一種網頁」；不確定是 MUSE 一律當 TAVA（不生圖），避免誤扣點。圖片網頁用一律 300KB 以下。
+
+## 唯一正式版（2026-11-30 教練拍板）
+做網頁的規則只改這個倉庫。舊的 MUSE 一行指令（tava-to-claude/muse.html、muse.txt）、網頁一鍵導入（tava-brand-web-playbook）已改成只指路到這裡，裡面沒有規則可改。教練有新規則 → 寫進這裡的 go.txt／a-brand／b-course／c-assoc／deliver-*。
