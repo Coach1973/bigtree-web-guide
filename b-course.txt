@@ -25,7 +25,8 @@
 
 【報名表單規則】
 ・表單寫成 <form data-works-form="這次的網址代號">，欄位用一般的 name 屬性，送出鈕是真的 submit 按鈕。
-・不要自己寫送到別的伺服器的程式，不要寫死任何 API 網址或金鑰；上架到 event.bymyway.com 時，系統會自動接上「送出就通知」。
+・不要自己寫 fetch，不要寫死任何 API 網址或金鑰；上架到 event.bymyway.com 時，系統會自動接上「送出就通知」（2026-12-01 實測）：自動補 <script src="/static/works-form.js" defer></script>，送到 /api/works/contact（不是 /api/register）。
+・欄位 name：name（必填）、phone／email（擇一必填）、item、message；其他欄位自動併進備註。預覽環境送不出是正常的，上架後在正式網址再按一次。
 ・必填檢查、手機號碼格式檢查、送出成功畫面都要做好；電腦和手機都真的按一次送出，看到成功畫面。
 
 【倒數計時】處理「活動已開始／已結束」狀態，不能倒數成負數；跟網頁上的日期時間用同一個時間；日期要配對正確的星期幾。
