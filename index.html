@@ -37,19 +37,26 @@
   <h1>大樹教練製作網頁的綜合指令集</h1>
   <p class="sub">個人品牌網頁、課程活動網頁、協會網站，都用同一行。TAVA AI 和 MUSE 都能讀，它們自己判斷「我是誰」和「這次做哪一種」，照各自的方式做到交付。</p>
 
-  <h2>① 複製這一行，後面接這次的資料</h2>
+  <h2>① 給 TAVA：複製這一行，後面接這次的資料</h2>
   <div class="box">
-    <p class="cmd" id="cmd">請完整讀完這份入口指令再照做（自己判斷你是 TAVA 還是 MUSE、這次做哪一種網頁）：https://coach1973.github.io/bigtree-web-guide/go.txt ｜這次的資料：</p>
+    <p class="cmd" id="cmd">請完整讀完這份入口指令再照做（判斷這次做哪一種網頁）：https://coach1973.github.io/bigtree-web-guide/go.txt ｜這次的資料：</p>
     <button type="button" id="copy">複製指令</button>
     <span id="ok" class="ok" hidden>　已複製 ✓</span>
   </div>
   <p class="sub">「這次的資料：」後面貼上人名＋連結、課程的日期地點費用講師，或協會名稱＋理事長就好；資料越多越準。</p>
   <p class="tip">要做<b>官方網站</b>或<b>線上課程（學員登入看影片）</b>，請在資料裡直接寫「做官方網站」或「做線上課程」。沒寫，AI 就不會去讀那兩份，平常省 token、也不分心。</p>
 
+  <h2>① 給 MUSE：不用這一行，改貼「Muse 專用交辦」</h2>
+  <div class="box">
+    <p>MUSE 不能照網址裡的指令做，所以給它的是一份用教練口氣寫好的全文，教練親手貼進去。</p>
+    <p>新開聊天室先貼一次（有「專案說明／自訂指示」欄位就貼在那裡，以後不用再貼）。之後每次只要傳「這次的資料」就好。</p>
+    <p><a href="muse-paste.html" target="_blank" rel="noopener">打開 Muse 專用交辦（一鍵複製）</a></p>
+  </div>
+
   <h2>② 教練接下來只要做這幾步</h2>
   <div class="grid">
     <div class="card"><b>用 TAVA 做</b><ol><li>下載 TAVA 給的 ZIP</li><li>上傳到策展中心</li><li>把出圖清單交給小龍蝦出圖，圖會照編號自動換進網頁</li></ol></div>
-    <div class="card"><b>用 MUSE 做</b><ol><li>下載 MUSE 給的 ZIP（圖已經放好）</li><li>上傳到策展中心 → 結束</li></ol><p class="sub">之後要改：叫 MUSE 寫成「修改指令」，交給小龍蝦或 Claude Code 去改。</p></div>
+    <div class="card"><b>用 MUSE 做</b><ol><li>第一張確認卡勾「允許執行此任務」</li><li>MUSE 自己出圖、自己上線 → 結束</li></ol><p class="sub">之後要改：直接跟 MUSE 說，它自己改、自己推。</p></div>
   </div>
 
   <h2>AI 怎麼分辨（回覆第一行會寫「判定：……」）</h2>
@@ -82,7 +89,7 @@
     <li><a href="https://coach1973.github.io/tava-brand-web-playbook/" target="_blank" rel="noopener">TAVA 個人行銷／品牌網頁</a></li>
     <li><a href="https://coach1973.github.io/course-signup-playbook/" target="_blank" rel="noopener">TAVA 課程推廣報名網頁</a></li>
     <li><a href="https://coach1973.github.io/association-site-playbook/" target="_blank" rel="noopener">TAVA 協會官網</a></li>
-    <li><a href="https://coach1973.github.io/tava-to-claude/muse.html" target="_blank" rel="noopener">MUSE 一行指令</a></li>
+    <li><a href="https://coach1973.github.io/tava-to-claude/muse.html" target="_blank" rel="noopener">MUSE 一行指令（已停用，改用上面的 Muse 專用交辦）</a></li>
   </ul>
 
   <footer>
