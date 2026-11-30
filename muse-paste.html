@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>給 Muse 的網頁製作交辦（大樹教練親自交辦）</title>
+<style>
+body{font:22px/1.7 "Noto Sans TC",system-ui,sans-serif;margin:0;background:#faf7f0;color:#2b2b2b;word-break:keep-all}
+main{max-width:860px;margin:0 auto;padding:40px 24px}
+h1{font-size:34px;margin:0 0 12px}
+p{margin:10px 0}
+button{font:inherit;font-size:26px;padding:18px 36px;border:0;border-radius:14px;background:#2f6b3a;color:#fff;cursor:pointer;margin:18px 0}
+#ok{font-size:22px;color:#2f6b3a;font-weight:700;min-height:1.6em}
+pre{white-space:pre-wrap;font-size:20px;background:#fff;border:1px solid #ddd;border-radius:10px;padding:18px;max-height:420px;overflow:auto}
+</style></head><body><main>
+<h1>給 Muse 的網頁製作交辦</h1>
+<p>按下面的綠色按鈕，整份就複製好了。到 Muse 對話框貼上送出就好。</p>
+<p>新開聊天室，第一句就貼這份。</p>
+<button id="cp">一鍵複製整份</button>
+<div id="ok"></div>
+<pre id="txt">載入中…</pre>
+</main><script>
+fetch('muse-paste.txt?v='+Date.now()).then(r=>r.text()).then(t=>{document.getElementById('txt').textContent=t});
+document.getElementById('cp').onclick=async()=>{const t=document.getElementById('txt').textContent;const ok=document.getElementById('ok');
+try{await navigator.clipboard.writeText(t);ok.textContent='已複製（共 '+t.length.toLocaleString()+' 字），去 Muse 貼上就好'}
+catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('txt'));getSelection().removeAllRanges();getSelection().addRange(r);ok.textContent='已幫您全選，按 Ctrl＋C 複製'}};
+</script></body></html>

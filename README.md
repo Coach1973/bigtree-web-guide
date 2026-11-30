@@ -9,3 +9,7 @@
 
 ## 唯一正式版（2026-11-30 教練拍板）
 做網頁的規則只改這個倉庫。舊的 MUSE 一行指令（tava-to-claude/muse.html、muse.txt）、網頁一鍵導入（tava-brand-web-playbook）已改成只指路到這裡，裡面沒有規則可改。教練有新規則 → 寫進這裡的 go.txt／a-brand／b-course／c-assoc／deliver-*。
+
+## Muse 專用貼文版（2026-11-30 教練交辦）
+muse-paste.txt＝go＋a/b/c＋deliver-muse 用教練第一人稱重寫、兩支小程式直接附在文末（不再叫 Muse 去網址抓程式）。教練開 muse-paste.html 一鍵複製貼給 Muse。
+🔴 改 go.txt／a-brand／b-course／c-assoc／deliver-muse 任何一條，同一輪也要改 muse-paste.txt。
