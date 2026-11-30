@@ -34,7 +34,11 @@ for title, body in blocks:
         continue
     cls = "code" if title and title.startswith("附錄") else "t"
     tag = "pre" if cls == "code" else "div"
-    out.append(f'<{tag} class="{cls}">{html.escape(text)}</{tag}>')
+    body_html = html.escape(text)
+    if cls == "t":  # 網址做成可點的連結
+        body_html = re.sub(r'https?://[^\s<>（）「」，、。]+',
+                           lambda m: m[0] if '&lt;' in m[0] else f'<a href="{m[0]}">{m[0]}</a>', body_html)
+    out.append(f'<{tag} class="{cls}">{body_html}</{tag}>')
 
 page = f"""<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
@@ -46,6 +50,7 @@ body{{font:20px/1.8 "Noto Sans TC",system-ui,sans-serif;margin:0;background:#faf
 main{{max-width:900px;margin:0 auto;padding:40px 24px 80px}}
 h1{{font-size:32px;line-height:1.4;margin:0 0 24px}}
 h2{{font-size:26px;line-height:1.4;margin:48px 0 16px;padding-top:16px;border-top:3px solid #2f6b3a;color:#2f6b3a}}
+a{{color:#1f5fa8}}
 .t{{white-space:pre-wrap;overflow-wrap:anywhere}}
 .code{{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 ui-monospace,Menlo,monospace;background:#fff;border:1px solid #ddd;border-radius:8px;padding:16px;margin:0}}
 </style></head><body><main>
