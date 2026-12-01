@@ -1,12 +1,12 @@
-【特效庫｜28 招】大樹教練製作網頁的綜合指令集
+【特效庫｜41 招】大樹教練製作網頁的綜合指令集
 網址：https://coach1973.github.io/bigtree-web-guide/effects.txt
 （做到挑特效那一步再讀。C 協會網站比照 B 課程活動的用法；完整做法與原理另見反向技能書 https://event.bymyway.com/curated/reverse-skill/ ）
-28 招特效庫（照這個網頁的需要挑著用；示範頁：https://event.bymyway.com/curated/rs-demo/ ）
+41 招特效庫（照這個網頁的需要挑著用；示範頁：https://event.bymyway.com/curated/rs-demo/ ）
 ════════════════════════════════════
 教練要求：特效是工具箱，不是清單。依這個網頁的內容、對象和調性，挑最適合的 3～8 招用上，沒有用處的招式就不要放，不准為了湊數硬塞。
 挑法：先想「這個區塊要讓看的人感覺到什麼」，再看哪一招做得到；沒有適合的招式，這個區塊就樸素地做好，也是對的。下面每一招都寫了「適合用在哪裡」和「怎麼做」，只供參考與實作用。
 ・第 ①② 招需要影片：能做出 5～8 秒的影片才用；做不出來就不用，需要開場時改用第 ⑧ 招的縮框開場。
-・第 ⑮ 招只在有兩場以上日期明確的活動／場次時才用；第 ⑯ 招只在有可分類篩選的區塊時才用；第 ⑰ 招只在教練明講要客服時才用；第 ⑱ 招要有分塊的模型圖才用；第 ㉓ 招要有後端真實累計數字才用；第 ㉔ 招要有訪客顧慮要回答時才用；第 ㉖ 招只在教練要求多語時才用；第 ㉗ 招要有可下載的東西才用；第 ㉘ 招只放在真的有「進行中／完成」狀態的地方；第 ㉒ 招要有寫日期的場次才用；第 ㉑ 招每頁都建議用；沒有就不放，不用說明。
+・第 ⑮ 招只在有兩場以上日期明確的活動／場次時才用；第 ⑯ 招只在有可分類篩選的區塊時才用；第 ⑰ 招只在教練明講要客服時才用；第 ⑱ 招要有分塊的模型圖才用；第 ㉓ 招要有後端真實累計數字才用；第 ㉔ 招要有訪客顧慮要回答時才用；第 ㉖ 招只在教練要求多語時才用；第 ㉗ 招要有可下載的東西才用；第 ㉘ 招只放在真的有「進行中／完成」狀態的地方；第 ㉒ 招要有寫日期的場次才用；第 ㉑ 招每頁都建議用；第 ㉙㉚ 招要有 5 個以上可以做成「地圖」的項目才用；第 ㉛ 招要有兩種以上對象才用；第 ㉜ 招要有先後順序的階段才用；第 ㉝ 招要有「完成」這個動作才用；第 ㉞ 招要有 10 則以上可輪流的內容才用；第 ㉟ 招頁面有 2 支以上 YouTube 就一律用；第 ㊱ 招要有多個據點／分區才用；第 ㊲ 招要有現場掃碼需求才用；第 ㊳ 招一頁最多一個；第 ㊴ 招只用在改版過的網站；第 ㊵ 招要有 5 段以上說明才用；第 ㊶ 招只用在多頁網站；沒有就不放，不用說明。
 所有特效的共同底線：
 ・prefers-reduced-motion（使用者關閉動畫）時，全部改成直接顯示最終畫面。
 ・特效不准擋住內容：不捲動時內容也要看得到；開場動畫最長 3 秒、可以跳過、同一個瀏覽器只播一次。
@@ -101,6 +101,58 @@
 ㉘ 會動的小圖示（純 SVG＋CSS）
   適合用在哪：載入中、傳送中、已驗證、搜尋中這類小狀態；按鈕或說明卡旁。純裝飾、旁邊沒有狀態意義就不用。
   怎麼做：每個圖示是一段 svg（viewBox 0 0 24 24、stroke="currentColor"、class="ul-i ul-名稱"），共用 CSS：.ul-i{width:var(--ul-size,24px);height:var(--ul-size,24px);stroke-width:var(--ul-stroke,1.5);overflow:visible}、.ul-i *{transform-box:view-box;transform-origin:12px 12px}；動畫時間與延遲都寫成 calc(秒數 / var(--ul-speed,1))，並加 animation-play-state:var(--ul-play,running)，所以一個變數可調速度、設 paused 就暫停。只動 transform、opacity、stroke-dashoffset。@media (prefers-reduced-motion:reduce){.ul-i *{animation:none!important}}。表達狀態加 role="img"＋aria-label，純裝飾加 aria-hidden="true"。36 個現成圖示與樣式在示範頁 https://event.bymyway.com/curated/rs-demo/ 的 ul-icons.js／ul-icons.css（MIT 授權，需保留 ul-icons-LICENSE.txt），要用就整包複製、保留授權檔。
+
+㉙ 可以拖著轉的 3D 小島地圖
+  適合用在哪：A 品牌首頁、B 課程有 5 個以上單元想做成「地圖」時；項目少於 5 個就不用（改用一般卡片）。
+  怎麼做：three.js（CDN：three@0.160.0 的 three.module.js）。每個項目一塊島：BoxGeometry／CylinderGeometry／SphereGeometry 拼房子樹木，MeshLambertMaterial 上色。鏡頭用球座標 rig={目標點 tx,ty,tz、距離 r、水平角 th、仰角 ph}；pointerdown 時 setPointerCapture，單指拖改 th／ph，兩指距離變化改 r，wheel 改 r；按下到放開移動 <6px 才算「點」，用 Raycaster 找點到哪塊島。飛過去：goal={from,to,t0,d:1000}，每幀用 easeInOutCubic 內插 rig。說明卡打開時用 camera.setViewOffset 把畫面中心往沒被擋的一側移。小人：手腳是小方塊，走路時 腿.rotation.x=sin(time×9)×0.55、手反向×0.8。IntersectionObserver 看不到就不 render。reduced-motion：不自動轉、小人不走。
+
+㉚ 晝夜循環（天空、海、燈光跟著時間變）
+  適合用在哪：配合第 ㉙ 招的 3D 場景；或插畫首頁想要白天／夜晚兩種氣氛。一般內容頁不用。
+  怎麼做：KEYS=[{t:0,sky,fog,sea,日光強度,環境光強度,發光量},…{t:1,…}] 共 6 組（深夜、清晨、白天、午後、黃昏、深夜）。每幀 tod=(tod+dt/150)%1，找出 tod 落在哪兩組之間，f=(tod−A.t)/(B.t−A.t)，顏色用 Color.lerpColors、數字用 A+(B−A)×f。scene.background、scene.fog.color、海面材質、光源強度都套上；窗戶、路燈材質的 emissiveIntensity＝發光量×0.9／×1.4。太陽角度=(tod−0.25)×2π。沒有 3D 時，同樣做法改成換 CSS 變數（--sky、--sea）。reduced-motion：停在白天。
+
+㉛ 「我是誰」幫你找重點＋第一次來的三步導覽
+  適合用在哪：B 課程有多種對象時（新手／主管／老闆）、A 服務項目多於 6 項時。對象只有一種就不用。
+  怎麼做：WHOS=[['我是新手',[1,3,5]],['我是主管',[2,4,6]],…]。選了之後所有項目：在清單裡→加 .hit（加框、放大一點），不在→加 .dim（opacity:.35）；再點一次同一個身分＝取消、全部恢復。結果區寫「可能跟你有關的 N 項」並列連結。導覽：一張置中卡片，上面「01／03」、標題、一段說明、下方三個點與「下一步／開始」；第 2 步卡片裡直接放身分按鈕，按了自動到第 3 步。結束時 localStorage.setItem('xxIntro','1')；開頁時有這個鍵就不跳。
+
+㉜ 插畫地圖＋小人走到你點的那一站
+  適合用在哪：B 課程有明確階段（第 1 週→第 8 週）、A 品牌故事有 4 個以上里程碑時。沒有「先後順序」的內容不用。
+  怎麼做：地圖是 <svg viewBox> 裡放一張 <image>（電腦 1500×839、手機 938×1676 兩張），地標、路線也畫在同一個 svg。路線是一串座標點，小人位置用參數 f（0＝第一站、N−1＝最後一站，小數＝兩站之間）。走過去：dur=min(6500, 900+|目標−目前|×750)，每幀用 easeInOutQuad 算 f；每 210ms 換一次走路圖（walk1／walk2），到站換 stand。雲：<g> 加 <animateTransform type=translate from=-寬 to=地圖寬 dur=70s repeatCount=indefinite>。點站時 history.replaceState 加上 #g站號，開頁讀到就直接停在那站。地圖不在畫面中時先 scrollIntoView 再走。reduced-motion：直接瞬移。
+
+㉝ 蓋章護照＋撒彩帶
+  適合用在哪：B 線上課程、作業打卡、闖關活動。沒有「完成」這個動作的頁面不用。
+  怎麼做：done={項目編號:1,…} 存 localStorage（JSON）。每項旁一個圓圈，點了切換完成／取消並存檔；進度條＝完成數／總數；某一組全部完成就在那組卡片蓋章（一張印章圖旋轉 −12° 放大落下）並撒彩帶。彩帶：建一個 position:absolute;inset:0;pointer-events:none 的容器，放 28 個 <i>，各自 left=隨機%、背景 6 色輪流、寬 6～14px、animation-delay 0～0.5s、duration 1.3～2.2s，@keyframes 由上往下掉並旋轉 720°，3 秒後移除容器。reduced-motion：不撒彩帶，只蓋章。
+
+㉞ 每日一推（不用後端，每天自動換）
+  適合用在哪：有 10 則以上可以輪流推的內容（金句、口訣、短影片、練習題）時。內容少就不用。
+  怎麼做：d=new Date()；idx=(d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate()) % 清單長度；推薦卡顯示清單[idx] 的縮圖、標題、一句說明，點了捲到或打開那一則。用本地時間算，所以台灣的訪客在台灣午夜換。
+
+㉟ 影片點了才載入（先放縮圖）
+  適合用在哪：頁面有 2 支以上 YouTube 影片時一律用。只有 1 支、而且在首屏要自動播的不用。
+  怎麼做：<button class=vc data-yt=影片ID>，裡面 <img src=https://i.ytimg.com/vi/影片ID/hqdefault.jpg loading=lazy> 加播放圖示和標題。click：已有 .on 就略過；加 .on；建 <iframe src=https://www.youtube-nocookie.com/embed/ID?autoplay=1&rel=0&playsinline=1 allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title=影片標題>，換掉縮圖。外框 aspect-ratio:16/9 先佔好位置，換播放器時版面不跳。
+
+㊱ 真實地圖足跡（區域著色＋點位＋篩選）
+  適合用在哪：A 有實體據點／服務範圍、C 協會有各地分會時。只有一個地址就用一般 Google 地圖嵌入。
+  怎麼做：載入 leaflet@1.9.4 的 css／js（CDN）。map=L.map(容器)；L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'})。資料：區域 {名稱:[[緯,經],…]}、紀錄 [[編號,區域,年代,緯,經,標題],…]。兩個 L.layerGroup（區域、點位），篩選時 clearLayers() 再重畫；區域依筆數深淺上色（L.polygon fillOpacity .15～.6），點位用 L.circleMarker 半徑 6。點區域→面板顯示「N 次走訪／N 筆服務／N 則影片」與清單，地圖 fitBounds 到那一區。篩選按鈕文字＝名稱＋<em>筆數</em>。
+
+㊲ 網頁上直接產生品牌色 QR code（中間可以寫字）
+  適合用在哪：B 活動頁要印海報／投影「掃碼報名」、A 名片頁。純線上瀏覽的頁面不用。
+  怎麼做：第一次需要時才載 qrcode-generator@1.4.4（CDN）。q=qrcode(0,'H')；q.addData(網址)；q.make()；n=q.getModuleCount()；canvas 邊長=(n+3×2)×8；白底，每個 isDark(r,c) 的格子用品牌深色 fillRect；中間畫白框 寬36%×高20%，置中寫字（粗體、品牌色）。下載：a.download='qr.png'; a.href=canvas.toDataURL('image/png')。
+
+㊳ 看時機才跳的邀請視窗
+  適合用在哪：A、B 有一個明確想要訪客做的動作（加 LINE、訂閱）時；一頁最多一個。已經有報名表在首屏的頁面不用。
+  怎麼做：開頁：last=localStorage.getItem('xxPopTs')，距今 <24 小時就不做任何事。否則 setTimeout(show,12000)，並監聽 scroll（passive）：(scrollTop+innerHeight)/scrollHeight>0.55 就 show。show 只執行一次：存現在時間、建遮罩＋對話框（role=dialog、aria-label）。關閉：點遮罩本身、按「稍後再說」、按主要按鈕、按 Esc。
+
+㊴ 找不到頁面自動變導覽頁
+  適合用在哪：網站改版過或有很多舊網址時（例如協會舊站搬家）。新網站不用。
+  怎麼做：判斷條件：頁面主要區塊的 h1 或第一段文字符合 /找不到|不存在|not found/i 而且內容很少（子元素 <5 個）。成立就：document.title 改成「這一頁已更新｜站名」；head 加 <meta name=robots content="noindex,follow">；隱藏麵包屑；主要區塊換成一段說明＋5～6 張可點的入口卡（每張一行字＋→）。靜態網站（GitHub Pages、Netlify）直接做一個 404.html 放同樣內容。
+
+㊵ 長說明自動收合（重要的先看，其他收進「更多說明」）
+  適合用在哪：一頁有 5 段以上說明、訪客多半只想先看重點時。說明本來就短的頁面不用。
+  怎麼做：走訪內容區的子元素：遇到 H2 就開新段落 {h:標題,els:[]}，其他元素塞進目前段落。KEEP=/先看|重點|從哪裡|30秒|聯絡/ 之類的關鍵字清單；標題沒命中的段落→建 <details class=acc><summary>（把原本的 H2 搬進去）</summary><div>（把該段元素搬進去）</div></details>，全部放進「更多說明」小標題底下，移到列表後面。CSS：summary 加 ＋／－ 符號（::after，[open] 時換成 －）。
+
+㊶ 頁尾網站地圖從選單自動長出
+  適合用在哪：C 協會網站、多頁的 A 品牌站；單頁網站不用。
+  怎麼做：cols=[...document.querySelectorAll('#menu > li')].map(li=>主連結＋li 底下子選單的 a)，每個主選單產生一欄 <div class=fcol>；再加一欄手寫的快速連結。頁尾版面：左邊品牌標語＋社群圖示（內嵌 SVG，fill=currentColor）＋地址電話＋主要按鈕；右邊 grid 多欄網站地圖（電腦 4～5 欄、手機 2 欄）。用 nav aria-label=網站地圖 包起來。已經產生過就不再產生（檢查 .fmap 是否存在）。
 
 交付時附一張「特效使用表」：用了第幾招 → 放在哪個區塊。沒用的招式不用列、不用解釋。
 
