@@ -84,6 +84,7 @@ MUSE：https://coach1973.github.io/bigtree-web-guide/deliver-muse.txt
 ・自我檢查：把名字換成別人、課名換成別堂課，這一頁還說得通嗎？說得通就還不夠量身，回頭再想。
 
 全頁最小的字，教練要求不低於 20px（含手機版、導覽、按鈕、表單、提示字、圖說、頁尾），內文約 22px，以瀏覽器實際算出來的為準。
+不准寫深色模式：頁面裡不可以出現 @media (prefers-color-scheme: dark)，也不要自己加深色配色。教練的網頁是固定淺色設計，筆電開深色模式時，深色版常把寫死的深色字壓在深色底上，字就看不見（8ccafe、bni-gusest、business-bni、c-challenge 12/02 都因此被教練抓到）。根目錄加 color-scheme:light。
 
 中文換行（每一種網頁都適用，11/16～11/30 修版次數最多的一項）：
 ・CSS 一開始就放：body{word-break:keep-all;line-break:strict;overflow-wrap:break-word} .nw{white-space:nowrap} 有排版的格子與欄位加 min-width:0；手機 560 寬以下改回 body{word-break:normal;overflow-wrap:anywhere}（窄欄硬不斷行會撐破畫面）。
