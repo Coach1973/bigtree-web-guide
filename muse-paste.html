@@ -72,7 +72,7 @@ a{color:#1f5fa8}
 ・CSS 一開頭就放：
   body{word-break:keep-all;line-break:strict;overflow-wrap:break-word} .nw{white-space:nowrap}
   有排版的格子與欄位加 min-width:0；手機 560 寬以下改回 body{word-break:normal;overflow-wrap:anywhere}（窄欄硬不斷會撐破畫面）。
-・把這份最後「附錄一」那段小程式整段貼進 index.html 最後的 &lt;script&gt; 裡。它會把數字＋單位、括號來源、書名、引號短語、英文詞組包成不換行，並把每段最後 4 個字黏在一起防孤字。
+・把這份最後「附錄一」那段小程式整段貼進 index.html 最後的 &lt;script&gt; 裡。它會把數字＋單位、括號來源、書名、引號短語、英文詞組包成不換行，再用瀏覽器中文斷詞讓換行只發生在詞與詞之間（詞語不拆），並把每段最後 4 個字黏在一起防孤字。
 ・程式包不到的，自己用 &lt;span class=&quot;nw&quot;&gt; 包：人名、地名、機構、賽事、產品名（全頁同名處一次包完）、獎項連同賽事名整組包。
 ・字型用 Google Fonts 的 Noto Sans TC／Noto Serif TC，不要只寫系統字型。你那邊跟我 Mac 的字型不同，斷行位置就不同，你量 0 筆、我看還是會斷。
 
@@ -313,7 +313,7 @@ a{color:#1f5fa8}
 請教練確認的資料：……（沒有寫「無」）</div>
 <h2>附錄一：不斷詞小程式（整段貼進 index.html 最後的 &lt;script&gt;）</h2>
 <pre class="code">(function () {
-  var PAT = /(?:全球|全台|全國|亞洲|亞太)?第\s?\d+\s?(?:名|屆|期|位|次|梯)|(?:\d+\s?(?:金|銀|銅|佳作|優選|入選)\s?){2,}|\d[\d,.]*\s?(?:年代|年|月|日|位|名|家|張|間|屆|號|歲|萬|億|元|分鐘|小時|天|週|%|％|公里|公尺|個|項|場|次|人|件|本|部|座|所|期|堂|梯|席|樓|段|巷|弄)|[（(][^（）()]{1,12}[）)]|《[^《》]{1,16}》|「[^「」]{1,10}」|[A-Za-z][A-Za-z0-9.&amp;&#x27;’\-]*(?:\s[A-Za-z0-9][A-Za-z0-9.&amp;&#x27;’\-]*){0,3}/g;
+  var PAT = /\d{4}\/\d{1,2}(?:\/\d{1,2})?|(?:全球|全台|全國|亞洲|亞太)?第\s?\d+\s?(?:名|屆|期|位|次|梯)|(?:\d+\s?(?:金|銀|銅|佳作|優選|入選)\s?){2,}|\d[\d,.]*\s?(?:年代|年|月|日|位|名|家|張|間|屆|號|歲|萬|億|元|分鐘|小時|天|週|%|％|公里|公尺|個|項|場|次|人|件|本|部|座|所|期|堂|梯|席|樓|段|巷|弄)|[（(][^（）()]{1,12}[）)]|《[^《》]{1,16}》|「[^「」]{1,10}」|[A-Za-z][A-Za-z0-9.&amp;&#x27;’\-]*(?:\s[A-Za-z0-9][A-Za-z0-9.&amp;&#x27;’\-]*){0,3}/g;
   var SKIP = &#x27;script,style,noscript,textarea,input,select,code,pre,.nw,[data-no-nw]&#x27;;
   function wrapText(node) {
     var t = node.nodeValue; PAT.lastIndex = 0; if (!PAT.test(t)) return; PAT.lastIndex = 0;
@@ -327,9 +327,19 @@ a{color:#1f5fa8}
     f.appendChild(document.createTextNode(t.slice(last)));
     node.parentNode.replaceChild(f, node);
   }
-  var root = document.querySelector(&#x27;main&#x27;) || document.body, list = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+  var root = document.querySelector(&#x27;main&#x27;) || document.body;
+  // 前置：flex／grid 的容器裡，每一段文字本來就是「一個項目」；後面會把文字切成很多小塊，會變成很多項目、中間多出間距。
+  // 所以先把這種容器底下的每段文字各包一層 span，保持原本「一段文字＝一個項目」。
+  root.querySelectorAll(&#x27;*&#x27;).forEach(function (el) {
+    if (el.closest(SKIP) || !/flex|grid/.test(getComputedStyle(el).display)) return;
+    [].slice.call(el.childNodes).forEach(function (c) {
+      if (c.nodeType === 3 &amp;&amp; c.nodeValue.trim()) { var w0 = document.createElement(&#x27;span&#x27;); c.parentNode.replaceChild(w0, c); w0.appendChild(c); }
+    });
+  });
+  var list = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
   while ((n = w.nextNode())) if (n.nodeValue.trim() &amp;&amp; !n.parentElement.closest(SKIP)) list.push(n);
   list.forEach(wrapText);
+  // 段尾防孤字：p、li、h1～h4、figcaption、dd、blockquote 的最後一個文字節點
   root.querySelectorAll(&#x27;p,li,h1,h2,h3,h4,figcaption,dd,blockquote&#x27;).forEach(function (el) {
     if (el.closest(SKIP) || el.textContent.trim().length &lt; 10) return;
     var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), lastNode = null, x;
@@ -340,6 +350,24 @@ a{color:#1f5fa8}
     var s = document.createElement(&#x27;span&#x27;); s.className = &#x27;nw&#x27;; s.textContent = v.slice(-k);
     lastNode.nodeValue = v.slice(0, -k); lastNode.parentNode.insertBefore(s, lastNode.nextSibling);
   });
+  // 詞語不拆（2026-12-03 加）：用瀏覽器內建中文斷詞，在「詞與詞之間」放可換行位置（&lt;wbr&gt;），
+  // 並對該段文字開 word-break:keep-all（只在詞與詞之間換行），所以「音樂會」「協會」不會被行尾切成兩半。
+  // 不用包成不換行的 span（實測相鄰 span 會黏成一長串、手機畫面被撐破）。瀏覽器沒有 Intl.Segmenter 時自動略過。
+  if (window.Intl &amp;&amp; Intl.Segmenter) {
+    var st = document.createElement(&#x27;style&#x27;); st.textContent = &#x27;.kz{word-break:keep-all;overflow-wrap:anywhere}&#x27;; document.head.appendChild(st);
+    var sg = new Intl.Segmenter(&#x27;zh-Hant&#x27;, { granularity: &#x27;word&#x27; }), CJK = /[\u4e00-\u9fff]/;
+    var tw2 = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L2 = [], q;
+    while ((q = tw2.nextNode())) if (CJK.test(q.nodeValue) &amp;&amp; !q.parentElement.closest(SKIP + &#x27;,[aria-hidden=&quot;true&quot;]&#x27;)) L2.push(q);
+    L2.forEach(function (node) {
+      var f = document.createDocumentFragment(), prevWord = false, any = false;
+      for (var it of sg.segment(node.nodeValue)) {
+        var isW = it.isWordLike &amp;&amp; CJK.test(it.segment);
+        if (isW &amp;&amp; prevWord) { f.appendChild(document.createElement(&#x27;wbr&#x27;)); any = true; }
+        f.appendChild(document.createTextNode(it.segment)); prevWord = isW;
+      }
+      if (any) { var par = node.parentNode; par.replaceChild(f, node); par.classList.add(&#x27;kz&#x27;); }
+    });
+  }
 })();</pre>
 <h2>附錄二：交件前自檢程式（在瀏覽器主控台整段貼上執行，1919／1440／390 各一次）</h2>
 <pre class="code">(async () =&gt; {
@@ -381,7 +409,7 @@ a{color:#1f5fa8}
   }
   // ③ 孤字：段落最後一行不到兩個字寬
   for (const b of DESK ? blocks : []) {
-    if (b.innerText.trim().length &lt; 8) continue;
+    if (b.innerText.trim().length &lt; 8 || b.querySelector(&#x27;.reel&#x27;)) continue;   // 滾輪數字（藏在畫面外的 0～9）不算行
     rg.selectNodeContents(b); const rs = [...rg.getClientRects()].filter(r =&gt; r.width &gt; 1);
     const lines = [...new Set(rs.map(r =&gt; Math.round(r.bottom)))].sort((a, c) =&gt; a - c); if (lines.length &lt; 2) continue;
     const w = rs.filter(r =&gt; Math.round(r.bottom) === lines[lines.length - 1]).reduce((a, r) =&gt; a + r.width, 0);
@@ -431,7 +459,5 @@ a{color:#1f5fa8}
   const out = { 寬度: W, ok: !Object.keys(R).length, 問題數: Object.values(R).reduce((a, r) =&gt; a + r.n, 0), 明細: R };
   console.log(&#x27;【大樹網頁自檢】&#x27;, JSON.stringify(out, null, 1));
   return out;
-})()
-
-（這份到這裡結束。讀完回我一句「教練，收到了，之後照這份做」就好，不用摘要給我聽。——大樹教練）</pre>
+})()</pre>
 </main></body></html>

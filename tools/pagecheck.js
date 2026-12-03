@@ -44,7 +44,7 @@
   }
   // ③ 孤字：段落最後一行不到兩個字寬
   for (const b of DESK ? blocks : []) {
-    if (b.innerText.trim().length < 8) continue;
+    if (b.innerText.trim().length < 8 || b.querySelector('.reel')) continue;   // 滾輪數字（藏在畫面外的 0～9）不算行
     rg.selectNodeContents(b); const rs = [...rg.getClientRects()].filter(r => r.width > 1);
     const lines = [...new Set(rs.map(r => Math.round(r.bottom)))].sort((a, c) => a - c); if (lines.length < 2) continue;
     const w = rs.filter(r => Math.round(r.bottom) === lines[lines.length - 1]).reduce((a, r) => a + r.width, 0);
