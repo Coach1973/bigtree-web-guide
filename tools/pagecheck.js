@@ -77,6 +77,10 @@
   for (const im of document.images) {
     if (!vis(im)) continue;
     if (im.getAttribute('src') && im.complete && !im.naturalWidth) add('破圖', im.getAttribute('src'));
+    if (im.naturalWidth && im.naturalHeight && !/^(cover|contain|scale-down)$/.test(getComputedStyle(im).objectFit)) { // 圖片比例被拉變形（寫了 height 屬性卻沒設 height:auto 最常見）
+      const r = im.getBoundingClientRect(), k = (r.width / r.height) / (im.naturalWidth / im.naturalHeight);
+      if (r.width > 20 && r.height > 20 && Math.abs(k - 1) > .03) add('圖片被拉扁或拉長', (im.getAttribute('alt') || im.getAttribute('src') || '').slice(0, 30) + ' 比例走樣 ×' + k.toFixed(2));
+    }
     const u = im.currentSrc || im.src, key = u.length + ':' + u.slice(-120); if (im.closest('.marquee,[class*="marquee"],[class*="ticker"]')) continue;
     const o = seen.get(key) || { c: 0, name: im.getAttribute('alt') || u.split('/').pop().slice(0, 30) }; o.c++; seen.set(key, o);
   }
