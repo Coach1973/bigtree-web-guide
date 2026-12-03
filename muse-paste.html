@@ -209,6 +209,7 @@ a{color:#1f5fa8}
 ・上面要有：課程名、日期星期、時間、地點、費用、講師照片和名字、這頁網址的 QR Code（https://event.bymyway.com/curated/&lt;網址代號&gt;/）、網址文字。
 ・用 HTML 排版再用瀏覽器輸出 JPG，字由排版疊上去，不叫生圖畫字。無頭 Chrome 截圖要加 --virtual-time-budget=15000 --run-all-compositor-stages-before-draw（不加會出沒字的圖）；講師格用 grid 時欄寬寫 minmax(0,1fr)。
 ・一定要放圖（主視覺圖或真實照片），不准交純文字排版。
+・EDM 圖放進網頁時 CSS 一定要寫 img{width:100%;height:auto}，否則圖在網頁上會被壓扁（下載的原檔卻正常）；交件前跑 audit1919.js，「圖片被拉扁或拉長」要 0 筆。
 ・照片明亮、原樣呈現，人臉不能被字、日期章、色塊、深色漸層蓋住。
 ・網頁上講師照、日期、地點改了，EDM 同一輪一起重做。
 ・輸出後自己打開看：圖有放、字沒被蓋、人臉完整、日期地點最新，才算完成。
