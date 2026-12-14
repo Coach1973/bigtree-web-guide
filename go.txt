@@ -46,7 +46,7 @@
 A：https://coach1973.github.io/bigtree-web-guide/a-brand.txt
 B：https://coach1973.github.io/bigtree-web-guide/b-course.txt
 C：https://coach1973.github.io/bigtree-web-guide/c-assoc.txt
-3. 特效庫（做到挑特效那一步再讀）：https://coach1973.github.io/bigtree-web-guide/effects.txt
+3. 特效庫 51 招，每頁至少用 20 項（做到挑特效那一步再讀）：https://coach1973.github.io/bigtree-web-guide/effects.txt
 4. 教練明講時才讀的選配 SOP（見上面）
 5. 交付方式，二選一（依第 1 題）：
 TAVA：https://coach1973.github.io/bigtree-web-guide/deliver-tava.txt
@@ -174,7 +174,7 @@ MUSE：https://coach1973.github.io/bigtree-web-guide/deliver-muse.txt
 判定：製作者＝TAVA／MUSE；網頁＝A／B／C（理由一句）
 網址代號：……
 ZIP 下載：……
-特效使用表：第幾招 → 放在哪個區塊（只列用了的）
+特效使用表：第幾招 → 放在哪個區塊（至少 20 項；不足就在下一行寫「哪些招因為什麼前提不能用」）
 驗證：已通過本地解壓與瀏覽器驗證（電腦 1440／手機 390）——尚未上架
 省略的區塊：……（一區一行；沒有就寫「無」）
 字眼自我審查：已搜尋，0 筆

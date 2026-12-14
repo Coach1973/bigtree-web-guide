@@ -12,7 +12,7 @@
 
 ## Muse 專用貼文版（2026-11-30 教練交辦；2026-12-10 改成零連結單一全文）
 muse-paste.txt＝Muse 專用、整份純文字、**不含任何網路連結**（Muse 平台限制：只吃完整、不帶連結的檔）。
-內容＝go＋a/b/c＋deliver-muse（教練第一人稱）＋特效庫 47 招全文＋反向技能書的拆解流程與經驗＋官方網站 SOP＋線上課程 SOP＋兩支小程式；沒有任何 TAVA 內容。
+內容＝go＋a/b/c＋deliver-muse（教練第一人稱）＋特效庫 51 招全文（每頁至少用 20 項）＋反向技能書的拆解流程與經驗＋官方網站 SOP＋線上課程 SOP＋兩支小程式；沒有任何 TAVA 內容。
 所有必須寫進網頁的網址，集中放在檔案開頭的「網址還原表」，用中文字寫（冒號／斜線／點），文中用【網址N】記號。
 教練開 muse-paste.html 按「一鍵複製全文」貼給 Muse。改了 muse-paste.txt 之後跑 python3 tools/build_muse_paste.py（含零連結守門，有 http／網域／TAVA 就擋下）。
 🔴 改 go.txt／a-brand／b-course／c-assoc／deliver-muse／effects／opt-* 任何一條，同一輪也要改 muse-paste.txt。
