@@ -43,8 +43,13 @@
     const b = n.parentElement.closest('p,li,h1,h2,h3,h4,h5,dd,dt,figcaption,blockquote,td'); if (b) blocks.add(b);
   }
   // ③ 孤字：段落最後一行不到兩個字寬
+  // 2026-12-18 教練抓到：數字大字「1,600+ 場」的「場」單獨掉行（大字在 div/b/span 裡、字數少於 8，原本漏掉）。
+  // 補：沒有子元素的葉節點（div/b/strong/span/a/button/em/small）也納入，字數門檻降到 3。
+  if (DESK) for (const el of document.querySelectorAll('div,b,strong,span,a,button,em,small')) {
+    if (el.children.length || el.closest('.reel,script,style') || el.innerText.trim().length < 3) continue; blocks.add(el);
+  }
   for (const b of DESK ? blocks : []) {
-    if (b.innerText.trim().length < 8 || b.querySelector('.reel')) continue;   // 滾輪數字（藏在畫面外的 0～9）不算行
+    if (b.innerText.trim().length < 3 || b.querySelector('.reel')) continue;   // 滾輪數字（藏在畫面外的 0～9）不算行
     rg.selectNodeContents(b); const rs = [...rg.getClientRects()].filter(r => r.width > 1);
     const lines = [...new Set(rs.map(r => Math.round(r.bottom)))].sort((a, c) => a - c); if (lines.length < 2) continue;
     const w = rs.filter(r => Math.round(r.bottom) === lines[lines.length - 1]).reduce((a, r) => a + r.width, 0);
