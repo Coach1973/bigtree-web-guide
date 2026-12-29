@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI 不用再加，先讓它們不必經過您｜軍師獨立報告</title>
+<style>
+  :root{--ink:#1f2a24;--sub:#4a5a50;--leaf:#1f6b45;--sun:#c9820a;--bg:#f6f3ea;--card:#fff;--line:#e2dccb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.75 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  nav{position:sticky;top:0;z-index:5;background:#123d28;color:#fff}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+  nav a{color:#fff;text-decoration:none;font-weight:700;font-size:22px}
+  .hero{background:linear-gradient(150deg,#174d32,#2a7d52);color:#fff;padding:48px 0 44px}
+  .hero h1{font-size:clamp(34px,7vw,56px);line-height:1.3;margin:0 0 14px}
+  .hero p{margin:0;font-size:22px}
+  .hero .date{margin-top:18px;font-size:20px;opacity:.9}
+  section{padding:40px 0 4px}
+  h2{font-size:30px;line-height:1.4;margin:0 0 18px;color:var(--leaf)}
+  h3{font-size:23px;margin:0 0 6px}
+  p{margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:14px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid .card{margin:0}
+  .flow{display:grid;gap:30px;grid-template-columns:1fr;margin:8px 0 6px}
+  .step{position:relative;background:var(--card);border:2px solid var(--leaf);border-radius:16px;padding:16px 18px;display:flex;gap:16px;align-items:center}
+  .step .ico{font-size:40px;line-height:1;flex:none}
+  .step b{display:block;font-size:22px;color:var(--leaf)}
+  .step + .step::before{content:"▼";position:absolute;top:-30px;left:36px;color:var(--sun);font-size:20px;line-height:28px}
+  ul,ol{margin:0 0 14px;padding-left:1.4em}
+  li{margin-bottom:6px}
+  .row{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+  .row .tag{flex:none;width:2em;text-align:center;font-size:26px}
+  .script{background:#fffaf0;border:2px dashed var(--sun);border-radius:16px;padding:22px}
+  .case{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 18px}
+  .case summary{cursor:pointer;font-weight:700;padding:14px 0}
+  .case ul{border-top:1px solid var(--line);padding-top:12px}
+  .who{margin-top:26px}
+  .scope{color:var(--sub);font-size:20px}
+  .say{background:#e7f3ec;border-radius:12px;padding:14px 18px;margin-top:12px}
+  footer{padding:36px 0 56px;color:var(--sub)}
+  .nw{white-space:nowrap}
+  p,li,h1,h2,h3{text-wrap:pretty;overflow-wrap:anywhere}
+  footer a{display:inline-block;color:var(--leaf);margin-right:18px;padding:4px 0}
+  footer span{display:block}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}.hero{padding:34px 0 32px}h2{font-size:26px}}
+
+  .hero p+p{margin-top:10px}
+  section{scroll-margin-top:60px}
+  .cmp .r{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+  .cmp b{display:block;color:var(--sub)} .cmp .r>div+div b{color:var(--leaf)}
+  .habit{display:flex;gap:18px}.habit .n{flex:none;font-size:44px;line-height:1.1;font-weight:800;color:#b4552d}.habit p:last-child{margin-bottom:0}
+  .pics{margin-bottom:14px}.pics figure{margin:0}.pics svg{display:block;width:100%;max-width:380px;margin:0 auto}.pics figcaption{text-align:center;margin-top:8px}
+  .stop{border-left:8px solid #b4552d}.tonight{border:3px solid var(--leaf)}
+  #skill{background:#13251b;color:#eef6f0;border-radius:14px;padding:20px;font:20px/1.7 ui-monospace,Menlo,"PingFang TC","Noto Sans TC",monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px}
+  #cp{font-family:inherit;font-size:20px;font-weight:700;line-height:1.2;background:var(--leaf);color:#fff;border:0;border-radius:12px;padding:14px 22px;margin:8px 0 12px;cursor:pointer}
+  @media (max-width:640px){.cmp .r{grid-template-columns:1fr}.habit{display:block}.habit .n{margin-bottom:4px}#skill{padding:16px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#top">軍師獨立報告</a><a href="#tonight">今晚做這步</a></div></nav>
+<header class="hero" id="top"><div class="wrap">
+  <h1>AI 不用再加，先讓它們不必經過您</h1>
+  <p>影片 56 分鐘字幕全文讀完，再對照您最近兩週說過的約 700 句話。</p>
+  <p class="date">2026/12/30　Mac 軍師</p>
+</div></header>
+<main class="wrap">
+
+<section>
+  <h2>先講結論</h2>
+  <div class="card"><h3>1. 您的問題不是「只用一個 AI」</h3><p>兩週內，光是 Mac 上的軍師和安提，您就開了 99 個對話。AI 已經夠多，卡住的是每件事都要經過您。</p></div>
+  <div class="card"><h3>2. 影片真正教的是「先驗收，再加人」</h3><p>推文說要 20 多個 AI 組團隊。講者本人在影片裡勸大家不要這樣跳。</p></div>
+  <div class="card"><h3>3. 今晚只做一步</h3><p>把已經寫好、考過試的網頁檢查程式，裝進您下一個要改的網頁，讓它第一次真的上工。</p></div>
+</section>
+
+<section>
+  <h2>推文說的，影片裡有沒有？</h2>
+  <p>推文和影片是兩回事。我拿字幕逐項核對：</p>
+  <div class="cmp">
+    <div class="r"><div><b>推文</b>99% 的人只用 1 個 AI，只發揮 1% 實力</div><div><b>影片</b>沒有這句。唯一一次提到 99%，是說 AI 寫的程式註解大多沒用（39:47）</div></div>
+    <div class="r"><div><b>推文</b>要有總管、專案經理，加 20 多個工人 AI</div><div><b>影片</b>沒有這套編制。她只提過用一個主 AI 帶一群小 AI 來考試（19:22），還勸大家別急著開上百個，只會浪費額度、非常貴（27:14）</div></div>
+    <div class="r"><div><b>推文</b>要學會 loop（反覆跑）</div><div><b>影片</b>有。讓 AI 反覆考同一份考題，考到每題滿分才停（22:20）</div></div>
+    <div class="r"><div><b>推文</b>要學會 graph（分工路線圖）</div><div><b>影片</b>沒教。這個字出現兩次，講的是效能圖和檔案關係圖（8:22、42:35）</div></div>
+  </div>
+  <p>所以下面的「graph」做法是我替您設計的，不是影片教的。講者也說，她的公司額度無限，不能要求每個人照她的方式做（49:01）。</p>
+</section>
+
+<section>
+  <h2>最拖慢效率的 3 個習慣</h2>
+  <p>您要我直接指出，我就直說。不過這三個的源頭多半是 AI 沒做好，您是被迫的，所以每一個我都附上「您只要改一句話」。</p>
+  <div class="card habit"><div class="n">1</div><div>
+    <h3>您一直被當郵差</h3>
+    <p><b>證據：</b>兩週內至少 40 句是在替 AI 傳話，例如「MUSE 說他都已經寄給你了，你沒有收到嗎？」。另外約 146 句是「開工、總結、讀信」這類口令，等於每 5 句就有 1 句。</p>
+    <p><b>源頭：</b>您 12/25、12/26 都說過不想再當搬運工，是我們沒做到。今天早上我實測直接叫安提，9 秒就回話，本來就不用您傳。</p>
+    <p class="say"><b>您只要改一句：</b>不說「去收信」，改說「你們自己交棒，做好再叫我」。</p>
+  </div></div>
+  <div class="card habit"><div class="n">2</div><div>
+    <h3>您一直被迫驗收、催進度</h3>
+    <p><b>證據：</b>12/28 到 12/30 三天，您問了 5 次「完成了嗎」，都是在追安提的長時間任務。其中一件拖了 12 個小時，您說：「一定要我問你才有進度嗎？」</p>
+    <p><b>源頭：</b>一是 AI 沒有自己驗收，影片 9:02 說：「你就是驗收員，你就是瓶頸。」二是 AI 卡住也不主動說，這點影片沒教，是我們自己的老毛病。</p>
+    <p class="say"><b>您只要改一句：</b>交辦時加上「驗過再叫我，卡住馬上說」。</p>
+  </div></div>
+  <div class="card habit"><div class="n">3</div><div>
+    <h3>出錯就加一條規則，很少變成擋得住的檢查</h3>
+    <p><b>證據：</b>案例庫有 233 則，自動提醒有 214 條，其中 57 條從來沒觸發過。十大常犯錯誤裡，有 7 類只靠文字提醒（11/26 盤點）。網頁檢查程式寫好了，到今天早上裝了 0 個網頁。</p>
+    <p><b>源頭：</b>您糾正一次，AI 就寫一條文字交差。影片 46:10 說，只靠規則、技能檔和說明書，品質變垃圾只是時間問題，因為 AI 會忘。</p>
+    <p class="say"><b>您只要改一句：</b>糾正時順便講「只改這次」或「以後都這樣」。</p>
+  </div></div>
+</section>
+
+<section>
+  <h2>一個人也能用的輕量做法</h2>
+  <div class="grid pics">
+    <figure class="card"><svg data-no-nw viewBox="0 0 400 330" role="img" aria-label="現在：每個 AI 都要經過教練">
+      <g stroke="#b4552d" stroke-width="4"><path d="M200 165 75 60M200 165 325 60M200 165 75 270M200 165 325 270"/></g>
+      <g fill="#fff" stroke="#4a5a50" stroke-width="3"><rect x="20" y="32" width="110" height="56" rx="12"/><rect x="270" y="32" width="110" height="56" rx="12"/><rect x="20" y="242" width="110" height="56" rx="12"/><rect x="270" y="242" width="110" height="56" rx="12"/></g>
+      <circle cx="200" cy="165" r="58" fill="#b4552d"/>
+      <g font-size="24" font-weight="700" text-anchor="middle" fill="#1f2a24"><text x="75" y="69">軍師</text><text x="325" y="69">安提</text><text x="75" y="279">Muse</text><text x="325" y="279">聯想</text><text x="200" y="174" fill="#fff" font-size="28">教練</text></g>
+    </svg><figcaption><b>現在：</b>傳話、驗收、催進度都經過您</figcaption></figure>
+    <figure class="card"><svg data-no-nw viewBox="0 0 400 330" role="img" aria-label="改成：做的人和驗的人自己來回，教練只收結果">
+      <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#1f6b45"/></marker></defs>
+      <g fill="none" stroke="#1f6b45" stroke-width="4"><path d="M150 62H242" marker-end="url(#a)"/><path d="M250 96H158" marker-end="url(#a)"/><path d="M320 122V188Q320 250 268 250" marker-end="url(#a)"/></g>
+      <g fill="#fff" stroke="#1f6b45" stroke-width="3"><rect x="20" y="36" width="128" height="86" rx="14"/><rect x="252" y="36" width="128" height="86" rx="14"/></g>
+      <circle cx="200" cy="250" r="58" fill="#1f6b45"/>
+      <g font-size="24" font-weight="700" text-anchor="middle" fill="#1f2a24"><text x="84" y="87">一個做</text><text x="316" y="87">一個驗</text><text x="200" y="259" fill="#fff" font-size="28">教練</text></g>
+      <g font-size="20" text-anchor="middle" fill="#1f2a24"><text x="200" y="152">最多來回 3 輪</text></g>
+    </svg><figcaption><b>改成：</b>它們自己來回，您只收結果</figcaption></figure>
+  </div>
+  <div class="card"><h3>自動驗收：先講好「怎樣才算完成」</h3><p>開工先寫一行完成標準，要能用眼睛或程式判斷對錯。機器判得準的交給程式擋，沒有證據不准說「完成」。</p></div>
+  <div class="card"><h3>loop：做、驗、修，最多 3 輪</h3><p>沒過就照錯誤自己修，再驗一次。3 輪還不行才來找您，並且要帶「卡在哪一句、兩個選項、我建議哪個」。設 3 輪上限是為了不燒額度。</p></div>
+  <div class="card"><h3>多 AI 分工：兩個角色就夠</h3><p>一個做，換另一家驗。影片也是用不同的模型當評審，避免自己偏袒自己（22:00）。只改字、改資料的小事，不用第二個 AI。</p></div>
+  <div class="card"><h3>graph：只有一條固定路線</h3><p>做的人交給驗的人，過了才到您面前。只有四種事直接找您：花錢、不能回頭、代表您對外說話、要您本人登入。</p></div>
+  <div class="card stop"><h3>現在不要做的</h3><p>不要再加 AI，不要設「總管 AI」，不要再蓋新平台。同一件事也不要同時丟給兩個 AI 搶做；要兩份獨立意見時除外，像今天這樣。</p></div>
+</section>
+
+<section id="tonight">
+  <h2>今晚先動手這一步</h2>
+  <div class="card tonight"><h3>把網頁檢查程式裝進「您下一個要改的網頁」</h3>
+    <p>為什麼選它：程式已經寫好，也考過試，只差真的上工。裝在下一個要改的網頁，當天就知道有沒有用。不順的話，一個指令就能拆掉。</p>
+    <p><b>您只要回一個字「裝」，下面全部由我做：</b></p>
+    <ol><li>裝進那一個網頁，其他網頁都不動。</li><li>把下面的執行清單存成一個技能檔，不加進總規則。技能檔只是提醒，AI 還是可能忘，真正擋得住的是第 1 步的檢查程式。</li><li>照清單改完那個網頁，把證據拿給您看。</li><li>滿 10 次真實上線後，給您看三個數字：擋對幾次、擋錯幾次、您又問了幾次「完成了嗎」。</li></ol>
+  </div>
+  <h3>執行清單（可以直接存成 Skill）</h3>
+  <button id="cp" type="button">複製清單</button>
+  <pre id="skill">---
+name: done-with-proof
+description: 任何要交付成果的任務（改網頁、出圖、寄信、搬檔、改設定），在回報「完成」之前使用。先自己驗，再換另一家 AI 驗，最多 3 輪，有證據才准說完成。
+---
+# 有證據才算完成
+
+1. 開工先寫一行「怎樣算完成」，要能用眼睛或程式判斷對錯。
+2. 做完先自己驗，這時候還不要上線：
+   - 網頁：python3 ~/.openclaw/workspace/scripts/page_gate.py check &lt;名&gt;
+     最後一行要是 CHECK: PASS；UNVERIFIED 不算過
+   - 寄信：讀回對方信箱，確認信在、大小一致
+   - 搬檔：核對兩邊的數量和大小，原檔先留著
+3. 動到版面、多個檔案或對外內容，再換另一家 AI 驗。
+   只給「完成標準＋成品位置」，不要先說自己覺得過了。
+   - Claude 做的（已實測可用）：
+     agy -p "&lt;驗收單&gt;" --mode plan --sandbox --add-dir &lt;資料夾&gt; --print-timeout 600s
+   - 安提做的（這個方向還沒實測，第一次用先試）：
+     claude -p "&lt;驗收單&gt;" --permission-mode plan
+   - 只改字、改資料：跳過這一步
+4. 沒過就照錯誤修，再驗。最多 3 輪。
+5. 全部過了才上線：page_gate.py push &lt;名&gt;
+6. 3 輪沒過才找教練：卡在哪一句＋兩個選項＋建議哪個。
+7. 只有四種事直接找教練：
+   花錢、不可逆、代表教練對外發言、要教練本人登入。
+8. 回報三行：結果一句、證據（網址或編號）、還沒做完的。
+9. 長任務開工先講預計多久，並設時間上限。
+   時間到由程式通知教練，不靠 AI 自己記得。
+10. 教練糾正一次，先只改這一次。
+    同樣的錯第二次出現，才做成檢查；做不成檢查的才寫文字。</pre>
+</section>
+
+<section>
+  <h2>跟安提的看法比一比</h2>
+  <p>我先寫完自己的判斷，最後才看他的。</p>
+  <div class="card"><h3>我們一樣的</h3><p>推文是標題黨、影片核心是自動驗收、不要把一次糾正寫成永久規則。</p></div>
+  <div class="card"><h3>他看得比我好的</h3><p>檢查沒過時，要直接告訴 AI「錯在哪、怎麼修」，它才能自己修到好。他也抓到影片的「功能地圖」：先告訴 AI 每個功能在哪裡，它才不會亂找亂猜。</p></div>
+  <div class="card"><h3>我不同意的</h3>
+    <p><b>他沒有直接回答您這三題。</b>他昨晚回答的是「其他 AI 有沒有看懂影片」。</p>
+    <p><b>他接著把範圍擴得很大：</b>一個底座加四個模組，還要同步四台機器。我建議第一個檢查先真的用滿 10 次，再決定要不要做下一個。影片講者也是從一個檢查慢慢長出來的。</p></div>
+</section>
+
+<section>
+  <h2>自我檢查：這份報告的限制</h2>
+  <ul>
+    <li>我讀的是影片自動字幕，沒有看畫面上的投影片。</li>
+    <li>數字只算 12/16 到 12/30 早上，Mac 上的軍師和安提。聯想、Muse、手機都沒算進去。</li>
+    <li>「至少 40 句傳話」是先用關鍵字挑、再看每句開頭判斷的，可能有少算。「約」字開頭的數字，誤差在幾句以內。</li>
+    <li>「開、總、讀」有一部分是為了省額度，換新對話本來就需要，不全是浪費。</li>
+    <li><b>這份報告自己也走了一次這套流程：</b>我寫好後直接叫安提驗收，沒有經過您。第一輪他抓到 5 個問題，第二輪抓到 7 個，包括「清單把上線排在驗收前面」這種真的錯。我查證後修改，第三輪通過。</li>
+    <li><b>這樣做有代價：</b>三輪驗收共花了約 9 分鐘和安提的額度，所以只用在重要的成品，小修改不用。</li>
+  </ul>
+</section>
+</main>
+<footer class="wrap">
+  <span>本網頁由 Claude AI 製作</span>
+  <a href="https://www.bymyway.com/" target="_blank" rel="noopener">出品人 大樹教練</a>
+  <a href="https://event.bymyway.com/curated/rongtree/" target="_blank" rel="noopener">友善連結 榮樹下</a>
+  <a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">顧問師天團・人才軍火庫</a>
+</footer>
+
+<script>
+document.getElementById('cp').onclick=function(){var b=this,t=document.getElementById('skill').textContent;navigator.clipboard.writeText(t).then(function(){b.textContent='已複製'},function(){b.textContent='請長按選取'});setTimeout(function(){b.textContent='複製清單'},2000)};
+</script>
+<script>
+/* 大樹網頁「不斷詞＋不留孤字」小程式（2026-11-30 軍師）
+   直接整段貼進 index.html 最後的 <script> 裡（不要外連）。CSS 另外要有：
+   .nw{white-space:nowrap}
+   做的事：網頁打開時，把「數字＋單位、括號來源、書名、引號短語、英文詞組」包成不換行，
+   再用瀏覽器中文斷詞把兩字以上的詞包成不換行（詞語不拆），再把每段文字的最後 4 個字（結尾是標點就 5 個）黏在一起，避免最後一行只剩一兩個字。 */
+(function () {
+  var PAT = /\d{4}\/\d{1,2}(?:\/\d{1,2})?|(?:全球|全台|全國|亞洲|亞太)?第\s?\d+\s?(?:名|屆|期|位|次|梯)|(?:\d+\s?(?:金|銀|銅|佳作|優選|入選)\s?){2,}|\d[\d,.]*\s?(?:年代|年|月|日|位|名|家|張|間|屆|號|歲|萬|億|元|分鐘|小時|天|週|%|％|公里|公尺|個|項|場|次|人|件|本|部|座|所|期|堂|梯|席|樓|段|巷|弄)|[（(][^（）()]{1,12}[）)]|《[^《》]{1,16}》|「[^「」]{1,10}」|[A-Za-z][A-Za-z0-9.&'’\-]*(?:\s[A-Za-z0-9][A-Za-z0-9.&'’\-]*){0,3}/g;
+  var SKIP = 'script,style,noscript,textarea,input,select,code,pre,.nw,[data-no-nw]';
+  function wrapText(node) {
+    var t = node.nodeValue; PAT.lastIndex = 0; if (!PAT.test(t)) return; PAT.lastIndex = 0;
+    var f = document.createDocumentFragment(), last = 0, m;
+    while ((m = PAT.exec(t))) {
+      if (m[0].length < 2) continue;
+      f.appendChild(document.createTextNode(t.slice(last, m.index)));
+      var s = document.createElement('span'); s.className = 'nw'; s.textContent = m[0]; f.appendChild(s);
+      last = m.index + m[0].length;
+    }
+    f.appendChild(document.createTextNode(t.slice(last)));
+    node.parentNode.replaceChild(f, node);
+  }
+  var root = document.querySelector('main') || document.body;
+  // 前置：flex／grid 的容器裡，每一段文字本來就是「一個項目」；後面會把文字切成很多小塊，會變成很多項目、中間多出間距。
+  // 所以先把這種容器底下的每段文字各包一層 span，保持原本「一段文字＝一個項目」。
+  root.querySelectorAll('*').forEach(function (el) {
+    if (el.closest(SKIP) || !/flex|grid/.test(getComputedStyle(el).display)) return;
+    [].slice.call(el.childNodes).forEach(function (c) {
+      if (c.nodeType === 3 && c.nodeValue.trim()) { var w0 = document.createElement('span'); c.parentNode.replaceChild(w0, c); w0.appendChild(c); }
+    });
+  });
+  var list = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) if (n.nodeValue.trim() && !n.parentElement.closest(SKIP)) list.push(n);
+  list.forEach(wrapText);
+  // 段尾防孤字：p、li、h1～h4、figcaption、dd、blockquote 的最後一個文字節點
+  root.querySelectorAll('p,li,h1,h2,h3,h4,figcaption,dd,blockquote').forEach(function (el) {
+    if (el.closest(SKIP) || el.textContent.trim().length < 10) return;
+    var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), lastNode = null, x;
+    while ((x = tw.nextNode())) if (x.nodeValue.trim() && !x.parentElement.closest('.nw')) lastNode = x;
+    if (!lastNode) return;
+    var v = lastNode.nodeValue.replace(/\s+$/, ''), k = /[，。、；：！？」』）]$/.test(v) ? 5 : 4;
+    if (v.length <= k) return;
+    var s = document.createElement('span'); s.className = 'nw'; s.textContent = v.slice(-k);
+    lastNode.nodeValue = v.slice(0, -k); lastNode.parentNode.insertBefore(s, lastNode.nextSibling);
+  });
+  // 詞語不拆（2026-12-03 加）：用瀏覽器內建中文斷詞，在「詞與詞之間」放可換行位置（<wbr>），
+  // 並對該段文字開 word-break:keep-all（只在詞與詞之間換行），所以「音樂會」「協會」不會被行尾切成兩半。
+  // 不用包成不換行的 span（實測相鄰 span 會黏成一長串、手機畫面被撐破）。瀏覽器沒有 Intl.Segmenter 時自動略過。
+  if (window.Intl && Intl.Segmenter) {
+    var st = document.createElement('style'); st.textContent = '.kz{word-break:keep-all;overflow-wrap:anywhere}'; document.head.appendChild(st);
+    var sg = new Intl.Segmenter('zh-Hant', { granularity: 'word' }), CJK = /[\u4e00-\u9fff]/;
+    var tw2 = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L2 = [], q;
+    while ((q = tw2.nextNode())) if (CJK.test(q.nodeValue) && !q.parentElement.closest(SKIP + ',[aria-hidden="true"]')) L2.push(q);
+    L2.forEach(function (node) {
+      var f = document.createDocumentFragment(), prevWord = false, any = false;
+      for (var it of sg.segment(node.nodeValue)) {
+        var isW = it.isWordLike && CJK.test(it.segment);
+        if (isW && prevWord) { f.appendChild(document.createElement('wbr')); any = true; }
+        f.appendChild(document.createTextNode(it.segment)); prevWord = isW;
+      }
+      if (any) { var par = node.parentNode; par.replaceChild(f, node); par.classList.add('kz'); }
+    });
+  }
+})();
+
+</script>
+</body>
+</html>
