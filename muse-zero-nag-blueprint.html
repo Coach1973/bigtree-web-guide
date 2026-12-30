@@ -25,15 +25,18 @@
     --shadow: 0 6px 20px rgba(20, 48, 34, 0.06);
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
     font: 20px/1.75 "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
     -webkit-font-smoothing: antialiased;
+    max-width: 100%;
+    overflow-x: clip;
   }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+  code { overflow-wrap: anywhere; word-break: break-word; }
+  .wrap { width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 22px; }
 
   /* Top nav */
   nav {
@@ -170,6 +173,7 @@
   }
   .stacked-bar {
     display: flex;
+    width: 100%;
     height: 44px;
     border-radius: 12px;
     overflow: hidden;
@@ -178,9 +182,9 @@
     font-size: 20px;
     color: #fff;
   }
-  .seg-progress { background: #c94438; width: 57.8%; display: flex; align-items: center; justify-content: center; }
-  .seg-archive { background: #d98218; width: 33.3%; display: flex; align-items: center; justify-content: center; }
-  .seg-real { background: #1f7a4c; width: 8.9%; display: flex; align-items: center; justify-content: center; }
+  .seg-progress { background: #c94438; width: 57.8%; min-width: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
+  .seg-archive { background: #d98218; width: 33.3%; min-width: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
+  .seg-real { background: #1f7a4c; width: 8.9%; min-width: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
   .legend {
     display: flex;
     gap: 18px;
@@ -240,12 +244,14 @@
     background: #16231c;
     color: #f3f7f4;
     border-radius: 14px;
-    padding: 22px 24px;
+    padding: 20px 18px;
     font-family: ui-monospace, SFMono-Regular, Menlo, "PingFang TC", monospace;
     font-size: 20px;
     line-height: 1.7;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+    word-break: break-word;
+    max-width: 100%;
     margin: 12px 0 16px;
     border: 1px solid #2b4437;
   }
@@ -402,11 +408,15 @@
   }
 
   @media (max-width: 720px) {
+    .wrap { padding: 0 16px; }
     .kpi-grid, .grid-2, .grid-3, .four-grid { grid-template-columns: 1fr; }
     .rd-row { grid-template-columns: 1fr; gap: 6px; }
     .stacked-bar { font-size: 20px; height: 48px; }
-    .seg-real { font-size: 20px; }
-    .card { padding: 20px 18px; }
+    .card, .post-card, .funnel-step, .four-cell, .status-banner, .callout-warn { padding: 18px 16px; }
+    .hero-badge { display: inline-block; max-width: 100%; white-space: normal; }
+    .nav-links { gap: 8px; }
+    .nav-links a { padding: 4px 8px; }
+    .tab-btn, .btn-copy { width: 100%; text-align: center; }
   }
 </style>
 </head>
@@ -458,8 +468,8 @@
       <h3>13 分半鐘內 45 次 GitHub 寫入／刪除真實拆解</h3>
       <div class="bar-wrap">
         <div class="stacked-bar" aria-label="45次寫入比例條">
-          <div class="seg-progress">26次 (58%)</div>
-          <div class="seg-archive">15次 (33%)</div>
+          <div class="seg-progress">26次</div>
+          <div class="seg-archive">15次</div>
           <div class="seg-real">4</div>
         </div>
         <div class="legend">
