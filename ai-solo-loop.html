@@ -51,7 +51,7 @@
   section{scroll-margin-top:60px}
   .cmp .r{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
   .cmp b{display:block;color:var(--sub)} .cmp .r>div+div b{color:var(--leaf)}
-  .habit{display:flex;gap:18px}.habit .n{flex:none;font-size:44px;line-height:1.1;font-weight:800;color:#b4552d}.habit p:last-child{margin-bottom:0}
+  .habit{display:flex;gap:18px;align-items:flex-start}.habit .n{flex:none;font-size:44px;line-height:1.1;font-weight:800;color:#b4552d}.habit p:last-child{margin-bottom:0}
   .pics{margin-bottom:14px}.pics figure{margin:0}.pics svg{display:block;width:100%;max-width:380px;margin:0 auto}.pics figcaption{text-align:center;margin-top:8px}
   .stop{border-left:8px solid #b4552d}.tonight{border:3px solid var(--leaf)}
   #skill{background:#13251b;color:#eef6f0;border-radius:14px;padding:20px;font:20px/1.7 ui-monospace,Menlo,"PingFang TC","Noto Sans TC",monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px}
@@ -60,7 +60,7 @@
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="#top">軍師獨立報告</a><a href="#tonight">今晚做這步</a></div></nav>
+<nav><div class="wrap"><a href="#top" id="home">軍師獨立報告</a><a href="#tonight">今晚做這步</a></div></nav>
 <header class="hero" id="top"><div class="wrap">
   <h1>AI 不用再加，先讓它們不必經過您</h1>
   <p>影片 56 分鐘字幕全文讀完，再對照您最近兩週說過的約 700 句話。</p>
@@ -205,6 +205,7 @@ description: 任何要交付成果的任務（改網頁、出圖、寄信、搬�
 </footer>
 
 <script>
+document.getElementById('home').onclick=function(e){e.preventDefault();scrollTo(0,0)};
 document.getElementById('cp').onclick=function(){var b=this,t=document.getElementById('skill').textContent;navigator.clipboard.writeText(t).then(function(){b.textContent='已複製'},function(){b.textContent='請長按選取'});setTimeout(function(){b.textContent='複製清單'},2000)};
 </script>
 <script>
