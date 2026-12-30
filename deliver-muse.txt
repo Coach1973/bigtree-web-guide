@@ -43,6 +43,7 @@
 ├─ images/             （所有圖片，webp，單張 300KB 以下；出圖的用 IMG 編號當檔名）
 ├─ prompts.html        （出圖清單，可複製）
 ├─ images.json         （出圖清單 JSON）
+├─ search-log.json     （個人品牌頁要附：你的信箱地址＋搜尋紀錄，格式見 a-brand.txt「上架門檻」；不會公開）
 └─ edm/                （B、C 才有：edm-vertical.jpg、edm-horizontal.jpg）
 
 ════════════════════════════════════

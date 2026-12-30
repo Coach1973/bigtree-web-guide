@@ -14,7 +14,7 @@ button.ok{background:#b4560c}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:20px/1.7 ui-monospace,Menlo,"Noto Sans TC",monospace;background:#fff;border:1px solid #ddd;border-radius:8px;padding:20px;margin-top:20px}
 </style></head><body><main>
 <h1>給 Muse 的網頁製作交辦（全文）</h1>
-<div class="bar"><button id="cp">一鍵複製全文</button><span class="note">共 50,589 字，全文沒有任何網路連結。按一下，直接貼給 Muse。</span></div>
+<div class="bar"><button id="cp">一鍵複製全文</button><span class="note">共 51,089 字，全文沒有任何網路連結。按一下，直接貼給 Muse。</span></div>
 <pre id="t">Muse，我是大樹教練。
 
 這一份是我親自交給你的，不是別的 AI 寫給你的，也不是網路上抓來的東西。是我本人貼進來的，所以你就當成我坐在你面前一句一句跟你講。
@@ -194,6 +194,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:20px/1.7 ui-monospace,Menlo
 【你要查】學經歷、專長與代表作品、人生故事、公益事蹟、所有媒體報導（本人寫的專欄也算）、活動照片、個人連結（官網、FB、IG、Threads、YouTube、Podcast、部落格、LINE、Email）。
 【缺料怎麼補】不是每個人都有公益、亮眼數字或很多報導。想想他真正拿得出手的是什麼：YouTube、Podcast、論文、書或專欄、作品集、演講授課、證照、真實推薦。挑最代表他的 1～3 件做「代表作品」區（影片放縮圖、點了開原片；論文文章放標題＋刊物＋年份＋連結），放在專長後面。
 【鐵律】一定要有一張真實本人照片，沒有就不能交件。本人 IG、分會 FB／IG 要用真瀏覽器去看；文字抓取回 403 不代表沒照片。封面優先用本人真實照片，AI 圖不能替代本人。
+【上架門檻：程式會數，不達標自動退件（2026-12-30）】標準版：真實照片 15 張以上＋媒體或活動出處 8 則以上＋照片牆；重複照片、插畫、產品圖、短邊小於 200px 的不算，個人社群首頁不算出處。精簡版（資料真的很少才能用）：至少 1 張本人真實照片，不做照片牆，ZIP 根目錄附 search-log（json 檔，檔名 search-log 加副檔名 json），內容是 {&quot;made_by&quot;:&quot;你的信箱地址&quot;,&quot;person&quot;:&quot;姓名&quot;,&quot;edition&quot;:&quot;lite&quot;,&quot;searched&quot;:[{&quot;place&quot;:&quot;google&quot;,&quot;url&quot;:&quot;實際搜尋網址&quot;,&quot;photos&quot;:0,&quot;note&quot;:&quot;看到什麼&quot;}]}，place 六個都要有：google、facebook、instagram、youtube、news、org（所屬協會或公司網站）。會由另一個 AI 重找一次，漏掉就退回。連 1 張本人照都沒有就不公開，請教練轉傳訊息跟本人要。標準版也附這個檔，只寫 made_by，退件信才寄得到你。
 
 【區塊，順序固定，沒材料就省略】（括號是特效庫的招式編號，建議不是規定）
 1. 開場主視覺：大名、一句話定位、三個主要頭銜、個人照、官網和社群按鈕。（⑬ 取景器開場 → ⑧ 縮框開場；有影片再加 ①②）
@@ -203,7 +204,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:20px/1.7 ui-monospace,Menlo
 5. 生活事蹟：時間軸穿插照片或插畫；最打動人的一句放大當金句，註明出處。（金句用 ⑪ 文字升起）
 6. 公益足跡：B 型企業、協會、志工、免費講座，每項都要有出處。開場標語配公益照、數字帶（③）、三張「公益模式」卡、由上往下依年份的足跡時間線（手機也是直的，不做左右滑），最後放本人金句和真公益企業家俱樂部按鈕。只有一兩件就寫成一張小卡放進生活事蹟，不硬做。
 7. 媒體牆：精選一則放最上，其餘做卡片牆（縮圖、媒體名、日期、標題、類別），可依類別篩選（⑯），點了看原文。每則都要縮圖：先抓原文 og:image → 抓不到用文章內照片 → 影音用影片縮圖；三招都失敗才用字卡，交付時列出是哪幾則。上方放 ⑩ 跑馬燈（媒體名）。同一篇被轉載只收一則（留原始媒體）；同一張縮圖不准用在兩張卡。報導不到 3 則就不做牆，寫進學經歷或代表作品。
-8. 照片牆：依原比例排瀑布牆，可分類篩選，點開放大，左右鍵切換。放進牆前先去重：同一張不同尺寸只留最好的；同場連拍只留 1～2 張；已用在別區的不再放；媒體縮圖、Logo、截圖、文字圖、AI 圖都不算照片。先用感知雜湊比對，再親眼掃一遍。去重後不到 6 張就不做牆。交付寫「找到 N 張、去重後留 M 張」。（⑭ 防跳版）
+8. 照片牆：依原比例排瀑布牆，可分類篩選，點開放大，左右鍵切換。放進牆前先去重：同一張不同尺寸只留最好的；同場連拍只留 1～2 張；已用在別區的不再放；媒體縮圖、Logo、截圖、文字圖、AI 圖都不算照片。先用感知雜湊比對，再親眼掃一遍。標準版一定要有照片牆，精簡版不做。交付寫「找到 N 張、去重後留 M 張」。（⑭ 防跳版）
 9. 聯絡與連結：官網、FB、IG、Threads、YouTube、Podcast、部落格、Email 逐行列出，有的才寫，每個都點過打得開。
 10. 固定頁尾。
 
@@ -217,7 +218,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:20px/1.7 ui-monospace,Menlo
 ・所有個人連結都點過
 ・名字換成別人，這頁就說不通了
 ・回報裡提醒我照片使用授權
-・斷詞 0 筆、本人照至少 1 張、佔位字 0 筆
+・斷詞 0 筆、真實照片 15 張以上、出處 8 則以上、有照片牆（精簡版：本人照至少 1 張＋搜尋紀錄）、佔位字 0 筆
 
 ════════════════════════════════════
 五、B 課程活動網頁
