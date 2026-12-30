@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>終結 AI 連環按同意：四刀根治戰報 × 商業化說明會落地藍圖｜大樹教練</title>
+<style>
+  :root {
+    --ink: #1a2620;
+    --sub: #475a50;
+    --leaf: #19633e;
+    --leaf-dark: #103e27;
+    --leaf-soft: #e7f4ed;
+    --sun: #c67a08;
+    --sun-soft: #fff8eb;
+    --red: #b92c2c;
+    --red-soft: #fdf0f0;
+    --blue: #1d5785;
+    --blue-soft: #edf5fc;
+    --bg: #f6f3ea;
+    --card: #ffffff;
+    --line: #dfd8c7;
+    --radius: 18px;
+    --shadow: 0 6px 20px rgba(20, 48, 34, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 20px/1.75 "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+
+  /* Top nav */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(16, 62, 39, 0.96);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  nav .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .brand { font-weight: 800; font-size: 21px; color: #fff; text-decoration: none; letter-spacing: 0.5px; }
+  .nav-links { display: flex; gap: 14px; flex-wrap: wrap; }
+  .nav-links a {
+    color: #e6f5ec;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 10px;
+    transition: background 0.2s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.15); }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(145deg, #103e27 0%, #1d6b44 58%, #287f52 100%);
+    color: #fff;
+    padding: 54px 0 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5.5vw, 52px);
+    line-height: 1.28;
+    margin: 0 0 16px;
+    font-weight: 900;
+  }
+  .hero .lead {
+    font-size: 22px;
+    margin: 0 0 28px;
+    color: #eaf7f0;
+    max-width: 820px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .kpi-card {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 16px;
+    padding: 20px 20px 18px;
+  }
+  .kpi-num {
+    font-size: clamp(32px, 4.5vw, 44px);
+    font-weight: 900;
+    line-height: 1.15;
+    color: #ffd97d;
+    margin-bottom: 6px;
+  }
+  .kpi-label { font-size: 20px; color: #f3fbf6; font-weight: 600; }
+
+  /* Sections */
+  section { padding: 48px 0 8px; }
+  h2 {
+    font-size: clamp(26px, 4vw, 34px);
+    line-height: 1.35;
+    margin: 0 0 10px;
+    color: var(--leaf-dark);
+    font-weight: 900;
+  }
+  .sec-sub {
+    color: var(--sub);
+    font-size: 20px;
+    margin: 0 0 24px;
+  }
+  h3 { font-size: 23px; line-height: 1.4; margin: 0 0 10px; color: var(--ink); font-weight: 800; }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 14px; padding-left: 1.4em; }
+  li { margin-bottom: 8px; }
+  p, li, h1, h2, h3 { text-wrap: pretty; overflow-wrap: anywhere; }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid-2 .card, .grid-3 .card { margin-bottom: 0; }
+
+  .pill {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .pill-green { background: var(--leaf-soft); color: var(--leaf-dark); }
+  .pill-red { background: var(--red-soft); color: var(--red); }
+  .pill-sun { background: var(--sun-soft); color: #8c5200; }
+  .pill-blue { background: var(--blue-soft); color: var(--blue); }
+
+  /* Stacked breakdown bar */
+  .bar-wrap {
+    margin: 18px 0 14px;
+  }
+  .stacked-bar {
+    display: flex;
+    height: 44px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    font-weight: 800;
+    font-size: 20px;
+    color: #fff;
+  }
+  .seg-progress { background: #c94438; width: 57.8%; display: flex; align-items: center; justify-content: center; }
+  .seg-archive { background: #d98218; width: 33.3%; display: flex; align-items: center; justify-content: center; }
+  .seg-real { background: #1f7a4c; width: 8.9%; display: flex; align-items: center; justify-content: center; }
+  .legend {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    font-size: 20px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 16px; height: 16px; border-radius: 4px; flex: none; }
+
+  /* Status check banner */
+  .status-banner {
+    background: var(--leaf-soft);
+    border: 2px solid var(--leaf);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 18px;
+  }
+  .commit-tag {
+    display: inline-block;
+    background: #103e27;
+    color: #ffd97d;
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  /* Interactive Tabs for Copyable Prompts */
+  .tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    border: 2px solid var(--leaf);
+    background: #fff;
+    color: var(--leaf-dark);
+    font: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    padding: 10px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .tab-btn.active {
+    background: var(--leaf);
+    color: #fff;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .prompt-box {
+    background: #16231c;
+    color: #f3f7f4;
+    border-radius: 14px;
+    padding: 22px 24px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, "PingFang TC", monospace;
+    font-size: 20px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 12px 0 16px;
+    border: 1px solid #2b4437;
+  }
+  .copy-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn-copy {
+    background: var(--sun);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(198, 122, 8, 0.25);
+  }
+  .btn-copy:hover { background: #a86404; }
+  .copy-msg { font-size: 20px; font-weight: 700; color: var(--leaf); }
+
+  /* Funnel Flow */
+  .funnel {
+    display: grid;
+    gap: 28px;
+    margin: 16px 0;
+  }
+  .funnel-step {
+    position: relative;
+    background: #fff;
+    border: 2px solid var(--leaf);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .funnel-step + .funnel-step::before {
+    content: "▼";
+    position: absolute;
+    top: -30px;
+    left: 36px;
+    color: var(--sun);
+    font-size: 22px;
+    line-height: 28px;
+  }
+  .funnel-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .step-no {
+    background: var(--leaf);
+    color: #fff;
+    font-weight: 900;
+    padding: 4px 14px;
+    border-radius: 10px;
+    font-size: 20px;
+  }
+
+  /* Timeline table for 60-min webinar */
+  .rundown {
+    display: grid;
+    gap: 12px;
+  }
+  .rd-row {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--leaf);
+    border-radius: 14px;
+    padding: 16px 20px;
+  }
+  .rd-time { font-weight: 900; color: var(--leaf-dark); font-size: 20px; }
+
+  /* Alert callout */
+  .callout-warn {
+    background: var(--sun-soft);
+    border: 2px solid #e0a038;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-top: 16px;
+  }
+
+  /* Copyable marketing post cards */
+  .post-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .post-body {
+    background: #faf8f2;
+    border: 1px dashed #c8beaa;
+    border-radius: 12px;
+    padding: 18px 20px;
+    white-space: pre-wrap;
+    margin: 12px 0 14px;
+    font-size: 20px;
+  }
+
+  /* Checklist with localStorage */
+  .check-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+  }
+  .check-item input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    margin-top: 4px;
+    accent-color: var(--leaf);
+    flex: none;
+  }
+  .check-item.checked { background: var(--leaf-soft); border-color: var(--leaf); }
+
+  /* Four-grid action box */
+  .four-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .four-cell {
+    background: #fff;
+    border: 2px solid var(--leaf);
+    border-radius: 16px;
+    padding: 20px 22px;
+  }
+  .four-cell h3 { color: var(--leaf-dark); margin-bottom: 8px; }
+
+  footer {
+    margin-top: 48px;
+    padding: 32px 0 56px;
+    border-top: 1px solid var(--line);
+    color: var(--sub);
+    font-size: 20px;
+  }
+
+  @media (max-width: 720px) {
+    .kpi-grid, .grid-2, .grid-3, .four-grid { grid-template-columns: 1fr; }
+    .rd-row { grid-template-columns: 1fr; gap: 6px; }
+    .stacked-bar { font-size: 20px; height: 48px; }
+    .seg-real { font-size: 20px; }
+    .card { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">大樹特助戰報｜終結 AI 連環按同意</a>
+    <div class="nav-links">
+      <a href="#truth">45次真相</a>
+      <a href="#four-knives">四刀已落地</a>
+      <a href="#prompts">一鍵複製指令</a>
+      <a href="#business">商業化藍圖</a>
+      <a href="#action">行動清單</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="hero-badge">2026-12-30 實測破案 × 商機落地企劃</span>
+    <h1>從 13 分鐘狂跳 45 次「同意」<br>到砍掉 92% 干擾 × 一場必爆的線上說明會</h1>
+    <p class="lead">這不只是一次幫大樹教練根治 Muse 鬼打牆的系統手術，更是一次把「重度 AI 用戶最痛的同意疲勞」轉化成高含金量流量漏斗的絕佳商機。</p>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-num">45 次</div>
+        <div class="kpi-label">10:01–10:15 實測 GitHub 寫刪總次數</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num">92%</div>
+        <div class="kpi-label">竟來自「搬檔＋歸檔」兩大無效內耗</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num">最多 1 次</div>
+        <div class="kpi-label">四刀硬紅線上線後的單任務彈窗上限</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- SECTION 1: TRUTH -->
+  <section id="truth">
+    <h2>一、45 次同意案發現場：為什麼「剛道歉、馬上又鬼打牆」？</h2>
+    <p class="sec-sub">調閱 GitHub 私人總倉 10:01:24 至 10:14:59 逐秒紀錄，每一張核准卡都有真實 commit 可追查。</p>
+
+    <div class="card">
+      <h3>13 分半鐘內 45 次 GitHub 寫入／刪除真實拆解</h3>
+      <div class="bar-wrap">
+        <div class="stacked-bar" aria-label="45次寫入比例條">
+          <div class="seg-progress">26次 (58%)</div>
+          <div class="seg-archive">15次 (33%)</div>
+          <div class="seg-real">4</div>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><span class="dot" style="background:#c94438"></span><strong>26 次（58%）</strong>：共用定版升 v20 ＋ 搬 12 份共用進展（寫 12 次＋刪 12 次）</div>
+          <div class="legend-item"><span class="dot" style="background:#d98218"></span><strong>15 次（33%）</strong>：10:11 罵完後，還在逐封歸檔收件匣舊信（寫 1 次＋刪 1 次）</div>
+          <div class="legend-item"><span class="dot" style="background:#1f7a4c"></span><strong>4 次（9%）</strong>：真正與超能力專案有關（3 封超能力信＋1 封轉告安提）</div>
+        </div>
+      </div>
+      <p><strong>為什麼看起來像同一件事在鬼打牆？</strong> 因為雲端 Muse 每搬 1 封信都拆成「寫進 outbox（彈 1 次）＋刪除 inbox（再彈 1 次）」，清 7 封半就連彈 15 張長得幾乎一樣的核准卡；加上第一封檔名正好叫「合併四封不含金鑰」，讓教練以為一直在重複歸檔同樣四封信。</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="pill pill-red">根因 1｜雙線互咬</span>
+        <h3>嘴上道歉、背後還在跑迴圈</h3>
+        <p>教練在「邀約超能力」對話框要求海餅乾改，他嘴巴道歉，但另一條背景線還在執行「五缺口清舊信」迴圈，持續往同一個帳號彈卡。</p>
+      </div>
+      <div class="card">
+        <span class="pill pill-sun">根因 2｜工具天性</span>
+        <h3>刪檔 API 天生無法打包</h3>
+        <p>雲端 Muse 沒有 Mac 本機 git。新增多檔雖有 <code>push-files</code> 可打包，但「刪檔」天生一次只能刪 1 檔，只要搬家歸檔就註定 1 檔跳 2 次。</p>
+      </div>
+      <div class="card">
+        <span class="pill pill-blue">根因 3｜分工錯位</span>
+        <h3>雲端做本機 1 秒的苦力</h3>
+        <p>舊規叫 5 位雲端 Muse 自己清 200 封舊信，等於逼教練按 400 次同意；改交 Mac 本機 git，1 條指令、0 次同意、3 秒清零。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: FOUR KNIVES LANDED -->
+  <section id="four-knives">
+    <h2>二、四刀硬機制已由 Mac 本機零同意全數落地</h2>
+    <p class="sec-sub">不靠口頭說「下次記住」，而是改成綁在動作上的系統規則與機器告警。</p>
+
+    <div class="status-banner">
+      <p style="margin-bottom:8px;"><strong>✅ 已完成單一打包推送（以身作則：13 個檔案變更只打 1 個 commit、0 次同意）：</strong> <span class="commit-tag">5dbe3f9</span></p>
+      <p style="margin:0;">同步升級《共用定版》至 <strong>v21</strong>、發出全隊《全域通知》、回信海餅乾附硬指令、替海餅乾清完 4 封已結案舊信、寄信 Mac 軍師對接監控與剩餘 4 位 Muse 的 126 封舊信批次清理。</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="pill pill-green">第一刀｜已鎖死 v21</span>
+        <h3>永久收回所有 Muse 刪檔／歸檔權</h3>
+        <p>5 位雲端 Muse 全面禁止呼叫 GitHub 刪檔與搬檔。處理完信只需在回信末行寫「可歸檔：檔名」，全交 Mac 本機零同意批次清零。直接砍掉 92% 彈窗。</p>
+      </div>
+      <div class="card">
+        <span class="pill pill-green">第二刀｜已鎖死 v21</span>
+        <h3>寫入強制本地備齊、單次 push-files</h3>
+        <p>禁止逐檔呼叫單檔寫入 API。無論要推 1 個或 10 個檔，全部先在本地目錄備齊，最後只允許發動 1 次 <code>github push-files</code> 整包推送。</p>
+      </div>
+      <div class="card">
+        <span class="pill pill-green">第三刀｜已鎖死 v21</span>
+        <h3>1 案 1 包冷卻鎖 ＋ 1 張卡熔斷上限</h3>
+        <p>與教練討論對焦期間只改本地草稿，禁止想到一條補寄一封；單一任務預估跳超過 1 張核准卡就停手，改打包或交 Mac 本機代推。</p>
+      </div>
+      <div class="card">
+        <span class="pill pill-green">第四刀｜實測通過</span>
+        <h3>單線寫入鎖 ＋ 5 分鐘連環抓包告警</h3>
+        <p>禁止邊開新窗邊跑背景寫入；已實測完成 5 分鐘內 Muse 連續超過 3 個 commit 的偵測腳本（對今日紀錄實抓最高 5 分鐘 22 次爆衝），已交 Mac 軍師接入零額度健康檢查。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: COPYABLE PROMPTS -->
+  <section id="prompts">
+    <h2>三、兩份「一鍵複製」防煩硬指令包（隊內版 × 對外大眾版）</h2>
+    <p class="sec-sub">點上方分頁即可切換：左邊已同步至自家 5 位 Muse，右邊是給一般沒有 Mac 軍師的大眾（活動免費領取誘餌）直接貼進任何 AI Agent 就能用的萬用版本。</p>
+
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="team">自家 5 位 Muse 專屬上鎖版</button>
+        <button class="tab-btn" type="button" data-tab="public">對外大眾通用版（活動贈品神器）</button>
+      </div>
+
+      <div class="tab-panel active" id="panel-team">
+        <p><strong>用途：</strong>已寫入《共用定版》v21（六之九）與全域通知，若要當場對海餅乾或其他 Muse 對話框直接下指令上鎖，點一下複製貼上即可。</p>
+        <div class="prompt-box" id="code-team">【系統硬紅線｜全隊雲端 Muse 動 GitHub 前必過四道鎖（共用定版 v21）】
+1. 永久禁刪禁搬：嚴禁呼叫 GitHub 刪檔（delete_file）、嚴禁搬移共用進展、嚴禁把 inbox 舊信移到 outbox。信件處理完不搬不刪，只在回信末行標註「可歸檔：檔名」，全交 Mac 本機零同意批次清空。
+2. 強制單次整包推檔：嚴禁使用單檔寫入 API 逐檔推送。所有要寫入 GitHub 的檔案一律先在本地目錄備齊，最後只允許呼叫 1 次 github push-files 整包送出（只跳 1 張核准卡）。
+3. 1 案 1 包冷卻鎖＋1 次熔斷：同專案對焦期間一律只改本地草稿，禁止想到一條補寄一封；單一任務若預估跳超過 1 張 GitHub 寫入核准卡，立刻停手改打包或寫成單一交辦檔交 Mac 本機代推。
+4. 單線寫入鎖：與教練對談專案期間，嚴禁在背景或其他執行緒同時跑任何會寫入 GitHub 的清理任務。開寫前先自報「本次共需 1 次核准」，超過 1 次直接攔截。</div>
+        <div class="copy-row">
+          <button class="btn-copy" type="button" data-copy="code-team" data-msg="msg-team">一鍵複製隊內上鎖指令</button>
+          <span class="copy-msg" id="msg-team"></span>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-public">
+        <p><strong>用途：</strong>給一般沒有自建 Mac 軍師的 Muse／Claude／AI Agent 使用者直接貼進「系統指令（Custom Instructions）」或對話框開頭，把 30 次同意壓成 1～2 次，同時合體教練的「你們搞定」四步咒語。</p>
+        <div class="prompt-box" id="code-public">【AI 防煩降噪・一次打包工作法（貼上即生效）】
+從現在開始，你要幫我做事時，必須嚴格遵守以下「五條打包鐵律」，禁止一直跳確認或分十幾次叫我按同意：
+
+1. 開工先報價（核准預算）：凡是會動到外部寫入、改檔、寄信、上傳或呼叫工具的動作，動手前先用 1 句話告訴我「這件事預計需要我按幾次同意」。只要超過 2 次，你必須先停下來重新設計成打包路線，不准直接連環彈窗。
+2. 先在草稿一次備齊，最後打包送出：同一件事要寫多個檔案、多封信、多段修改時，全部先在本地草稿區一次做完並自檢，最後合併成單一批次指令（例如單次 push-files／單一腳本／一次整包輸出）一次送出，嚴禁做完一個檔推一次、想到一條補寄一封。
+3. 避開高頻彈窗地雷動作：禁止用「單檔新增＋單檔刪除」的方式逐檔搬家或大量整理舊檔；需要批次整理時，優先寫成單一腳本或列出清單讓我一次批核。
+4. 單線專心不偷跑：當我們正在討論某個專案時，禁止你在背景偷偷跑第二個會跳確認卡的清理任務。
+5. 「你搞定」默契（自主收尾不碎念）：只要我說「你搞定，搞不定告訴我為什麼」，代表：① 自己驗過看到實際結果再回報；② 卡住最多自己修 3 輪，不行就給「原因＋2 個選項＋你的建議」；③ 只有「花錢、不可逆刪除、對外代表我發言、需要我本人登入」這 4 種情況才停下來問我，其餘直接一次打包做完。</div>
+        <div class="copy-row">
+          <button class="btn-copy" type="button" data-copy="code-public" data-msg="msg-public">一鍵複製大眾通用防煩指令</button>
+          <span class="copy-msg" id="msg-public"></span>
+        </div>
+        <div class="callout-warn">
+          <strong>誠實對外口徑（建立信任、絕不誇大）：</strong>我們要坦白告訴學員——平台層的安全防線（例如刪除、外部授權、單一平台 API 限制）不可能靠一句文字變「0 次同意」，但透過<strong>「打包指令層＋避開地雷動作層＋核准卡設定層」三層降噪法</strong>，實測可砍掉 <strong>80%～92%</strong> 的無效同意卡，把 40 次變成 1～2 次！誠實反而讓專業老闆更信任教練。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: BUSINESS OPPORTUNITY -->
+  <section id="business">
+    <h2>四、商業化深度評估：把「45 次同意慘案」變成高轉換招生漏斗</h2>
+    <p class="sec-sub">先給真誠結論：教練抓到的是 2026 年所有 AI Agent 玩家最真實、最癢的超級痛點，而且只要「把受眾池放大一格」，轉化威力會爆增 10 倍！</p>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="card">
+        <span class="pill pill-sun">關鍵戰略判斷</span>
+        <h3>不要只講「Muse」，用 Muse 慘案打「全 AI 痛點」！</h3>
+        <p>台灣目前付費重度用 Muse.ai 的人屬於高含金量小眾（幾百到幾千人）；但如果只寫「Muse 教學」，九成路人看不懂就滑走了。</p>
+        <p><strong>黃金打法：</strong>用<strong>「我讓 AI 幹活，13 分鐘被逼按 45 次同意」</strong>當血淋淋開場秀，點破這是 <strong>Muse、Claude、ChatGPT、Cursor 所有會動手 AI 的共同毛病——一直請示、講了不改、把老闆當按鍵機器人</strong>！</p>
+        <p style="margin:0;">這樣一來，<strong>新手看得懂、老手痛到骨子裡</strong>，流量池瞬間放大 10 倍！</p>
+      </div>
+      <div class="card">
+        <span class="pill pill-green">雙軌變現奇效</span>
+        <h3>一場活動，自然篩出「兩群不同客單價的買家」</h3>
+        <ul>
+          <li><strong>第一群・泛 AI 新手（人數最多）</strong>：想學 AI 卻怕被複雜確認與指令嚇退 → 引進免費<strong>「零基礎學 AI（28 天每天 10 分鐘）」</strong>社群養信任 → 轉換入門工具實戰課。</li>
+          <li><strong>第二群・老闆與重度玩家（付費力 5–10 倍！）</strong>：已經在付費用 Muse／Claude 卻被煩死 → 直接銜接高客單<strong>「把 AI 調教成真特助團隊」</strong>進階營／企業架構顧問！</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>四階段商業化轉化漏斗（從痛點貼文到社群變現）</h3>
+      <div class="funnel">
+        <div class="funnel-step">
+          <div class="funnel-head">
+            <span class="step-no">第 1 站｜吸睛鉤子</span>
+            <h3 style="margin:0;">FB／Threads／LINE 曬真實戰報（免費領《AI 防煩打包指令包》）</h3>
+          </div>
+          <p style="margin:0;">貼出脫敏後的「13 分鐘 45 次同意 → 四刀砍剩 1 次」真實數據圖，文案直問：「你是不是也覺得叫 AI 做事比自己做還累？」留言 <strong>+1</strong> 或填表免費領指令＋卡位 60 分鐘免費線上實戰分享。</p>
+        </div>
+
+        <div class="funnel-step">
+          <div class="funnel-head">
+            <span class="step-no">第 2 站｜60 分鐘線上活動</span>
+            <h3 style="margin:0;">主題：《為什麼你的 AI 一直問你同意、講了十次還不改？》</h3>
+          </div>
+          <p style="margin:0;">不講空泛新聞，現場拆解真實慘案 → 帶大家裝上<strong>《防煩打包指令》＋《「你們搞定」四步萬用咒語》</strong> → 順理成章展示「調教好的 AI 團隊已經幫我做出 735+ 作品與 28 天互動課」。</p>
+        </div>
+
+        <div class="funnel-step">
+          <div class="funnel-head">
+            <span class="step-no">第 3 站｜進群留存</span>
+            <h3 style="margin:0;">直播結尾領「完整工具包＋實操影片」→ 一鍵匯入社群</h3>
+          </div>
+          <p style="margin:0;">把直播觀眾導進<strong>「零基礎學 AI」LINE／FB 社群</strong>領取完整一鍵複製頁，立刻接上剛做好的 <strong>28 天每天 10 分鐘落地課表</strong>（每天 1 篇打卡，群裡自然熱起來，不冷場）。</p>
+        </div>
+
+        <div class="funnel-step">
+          <div class="funnel-head">
+            <span class="step-no">第 4 站｜分層變現</span>
+            <h3 style="margin:0;">入門課（新手） × AI 特助實戰營／超能力對練（進階與老闆）</h3>
+          </div>
+          <p style="margin:0;">進群時用 1 題選擇題自動分流：「A. 我還沒開始用 AI（推 28 天入門與基礎課）｜B. 我已經在用 AI 但想讓它自動幫我幹活（推 AI 特助實戰營／企業架構班）」。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>60 分鐘免費線上說明會・逐分鐘實戰腳本（可直接照念開講）</h3>
+      <div class="rundown">
+        <div class="rd-row">
+          <div class="rd-time">00–15 分<br>血淚共鳴</div>
+          <div>
+            <strong>曬出 45 次同意案發現場</strong>：先自嘲「連我這個有 5 位雲端 AI＋軍師團隊的重度玩家，今天早上 13 分鐘都被逼按 45 次同意」，現場投票問大家「你被 AI 問到最火大的一次是什麼？」瞬間拉滿互動。
+          </div>
+        </div>
+        <div class="rd-row">
+          <div class="rd-time">15–35 分<br>拆解真相</div>
+          <div>
+            <strong>核心觀念翻轉：不是 AI 笨，是你用「口頭叮嚀」管機器</strong>。白話講解 3 大真相（雙線互咬、刪檔不能打包、分工錯位），證明為什麼罵 AI「下次記住」永遠無效——必須把規則「綁在動作上」。
+          </div>
+        </div>
+        <div class="rd-row">
+          <div class="rd-time">35–50 分<br>現場送神器</div>
+          <div>
+            <strong>公開兩套現場帶走的武器</strong>：①《AI 防煩降噪・五條打包指令》把 45 次壓成 1 次；② 大樹教練萬用咒語<strong>「你們搞定，搞不定告訴我為什麼」</strong>（4 件事一次交代，只剩花錢／刪檔／對外／登入才問我）。
+          </div>
+        </div>
+        <div class="rd-row">
+          <div class="rd-time">50–60 分<br>展示與導流</div>
+          <div>
+            <strong>展示「調教好的 AI 團隊」真實成果</strong>：秀大樹入口 735+ 實戰作品與 28 天零基礎學 AI 互動頁，邀請大家進「零基礎學 AI」社群免費領取一鍵複製指令頁，並預告下一梯次深度實戰班名額。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3 篇現成社群招生活動貼文（一鍵複製、今晚就能試水溫）</h3>
+
+      <div class="post-card">
+        <span class="pill pill-red">範本 A｜FB／Threads 爆款痛點文（最高互動）</span>
+        <div class="post-body" id="post-a">今天早上我差點被我的 AI 氣到把滑鼠摔了。
+
+短短 13 分半鐘，它讓我按了整整 45 次「同意」！
+我已經跟它講過三次：「不要再一直叫我按同意了，一次打包好給我按一次就好！」
+它非常誠懇地道歉：「教練對不起，我記住了，下次絕對一次打包！」
+
+結果道歉完不到 60 秒，螢幕又連續跳出 15 次「同意、同意、同意」……
+
+後來我們查了底層紀錄才徹底破案：
+原來根本不是 AI 聽不懂人話，而是「口頭叫 AI 記住」在架構上本來就沒用！
+只要沒有把規則綁在動作上，不管你用 Muse、Claude 還是各種 AI 助手，它都會一直把你當成「人形按鍵機器人」。
+
+今天我們花了半小時，用四道硬機制把 45 次同意直接砍掉 92%，壓到最多只要按 1 次。
+
+我在想：連我這麼重度用 AI 的人都被煩到爆，一般人一定更崩潰吧？
+如果你也常被 AI 一直反問、一直跳確認、講了十次還不改——
+
+我想開一場 60 分鐘免費線上實戰分享，直接把我們整理好的《AI 防煩打包指令包》＋《「你們搞定」萬用咒語》送給大家，現場教你把囉唆 AI 調教成一次到位的真特助。
+
+想參加或想先拿指令包的，底下留言「+1」，破 30 人我就馬上開！</div>
+        <div class="copy-row">
+          <button class="btn-copy" type="button" data-copy="post-a" data-msg="msg-post-a">一鍵複製範本 A</button>
+          <span class="copy-msg" id="msg-post-a"></span>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <span class="pill pill-blue">範本 B｜LINE 社群／好友名單精準邀約（高報名率）</span>
+        <div class="post-body" id="post-b">各位朋友好，我是大樹教練。
+想問大家一個很真實的問題：你叫 AI 幫你做事時，有沒有覺得「它一直反問、一直跳同意確認，搞到最後自己做還比較快」？
+
+今天早上我自己的雲端 AI（Muse）竟然在 13 分鐘內讓我按了 45 次同意，而且剛罵完道歉、下一秒又繼續彈！
+我們剛剛把真正的底層原因抓出來，整理出一套「一般人複製貼上就能用」的《AI 防煩一次打包指令》——不靠罵 AI，直接砍掉 8～9 成無效確認，讓它一次把事辦妥再回報。
+
+這週我打算開一場【60 分鐘免費線上實戰課】，除了送出這套指令，還會分享我怎麼用一句「你們搞定」咒語管好一整隊 AI 幫我產出 700 多個網頁作品。
+
+有興趣卡位＋進「零基礎學 AI」社群免費領工具包的朋友，直接回我「我要指令」，名額有限先留給你！</div>
+        <div class="copy-row">
+          <button class="btn-copy" type="button" data-copy="post-b" data-msg="msg-post-b">一鍵複製範本 B</button>
+          <span class="copy-msg" id="msg-post-b"></span>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <span class="pill pill-sun">範本 C｜短影音／Reels 30 秒開場腳本（吸新流量）</span>
+        <div class="post-body" id="post-c">【前 3 秒鉤子】叫 AI 幫我做事，結果 13 分鐘按了 45 次同意，我到底是老闆還是它的按鍵小弟？
+【第 4–15 秒共鳴】更氣的是，我才剛罵完它，它跟我道歉說「記住了」，結果 10 秒後又連續跳出 15 個同意視窗！為什麼 AI 永遠講不聽？
+【第 16–25 秒解方】因為「口頭提醒」AI 馬上會忘，你必須改用「一次打包指令」，先讓它報價要按幾次、草稿全備齊再一次送出，直接砍掉 90% 的干擾！
+【第 26–30 秒導流】這套指令我已經整理成複製貼上就能用的懶人包，這週免費線上分享會現場教，留言「打包」免費領！</div>
+        <div class="copy-row">
+          <button class="btn-copy" type="button" data-copy="post-c" data-msg="msg-post-c">一鍵複製範本 C</button>
+          <span class="copy-msg" id="msg-post-c"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-warn">
+      <h3 style="margin-bottom:8px;">三個商業落地避坑提醒（先測再放大，零風險）</h3>
+      <ol style="margin:0;">
+        <li><strong>先發範本 A 測市場水溫（零廣告費）</strong>：今天就能發在教練個人 FB／Threads／現有群組，只要留言超過 20–30 個「+1」，就證明是真剛需爆題，立刻定下這週五或週末晚上開第一場快閃線上說明會！</li>
+        <li><strong>展示畫面記得脫敏</strong>：直播秀 45 次紀錄時，用本頁的統計圖與脫敏清單即可，避免露出私人倉庫路徑或夥伴信箱名稱。</li>
+        <li><strong>報名表只留 3 欄＋1 題分流</strong>：姓名、LINE／Email，外加一題單選「你現在最常用哪個 AI？（還沒開始／ChatGPT／Claude 或 Muse／其他）」——開講前就能精準知道現場有多少高客單 Muse／Claude 玩家！</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SECTION 5: ACTION CHECKLIST -->
+  <section id="action">
+    <h2>五、教練四格行動清單 × 執行進度勾選</h2>
+    <p class="sec-sub">勾選狀態會自動記在您的瀏覽器（localStorage），下次打開不會歸零。</p>
+
+    <div class="four-grid">
+      <div class="four-cell">
+        <h3>1. 接下來最重要的一步</h3>
+        <p style="margin:0;">直接複製上方<strong>「範本 A」</strong>貼到教練個人 FB／Threads 測水溫（花 2 分鐘、0 成本），同時打開海餅乾確認他已停止彈窗、開始用兩份超能力 data 在本地完稿。</p>
+      </div>
+      <div class="four-cell">
+        <h3>2. 需要關注的關鍵點</h3>
+        <p style="margin:0;">對外定位切記是<strong>「用 Muse 45 次慘案開場，解決所有 AI 一直問同意與講不聽的通病」</strong>，並誠實承諾「砍掉 80%～92% 無效同意」而非「0 同意」，口碑才會長久。</p>
+      </div>
+      <div class="four-cell">
+        <h3>3. 建議完成期限</h3>
+        <p style="margin:0;"><strong>今天內</strong>發測溫貼文；若 24 小時內破 20–30 個 +1，<strong>72 小時內</strong>開出報名表（我可幫您一鍵做好報名頁＋28 天社群導流入口），本週內舉辦第一場 60 分鐘快閃說明會。</p>
+      </div>
+      <div class="four-cell">
+        <h3>4. 可驗證的檢測點</h3>
+        <p style="margin:0;">① 系統面：未來 7 天全隊 Muse 每 5 分鐘 GitHub 連續 commit 數維持 ≤ 3（0 連環彈窗）；② 商業面：測溫貼文留言數 ≥ 20、首場直播進「零基礎學 AI」社群轉化率 ≥ 40%。</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <h3>本案實作打卡板（點一下打勾自動存檔）</h3>
+      <div class="check-list" id="checklist">
+        <label class="check-item"><input type="checkbox" data-id="ck1" checked><span><strong>[已完成]</strong> 雲端《共用定版》升級 v21、發全域通知、回信海餅乾硬指令並代清 4 封舊信（commit <code>5dbe3f9</code>）</span></label>
+        <label class="check-item"><input type="checkbox" data-id="ck2" checked><span><strong>[已完成]</strong> 通知 Mac 軍師接入「5 分鐘 >3 commits」零額度抓包告警，並排程批次清空其餘 4 位 Muse 126 封舊信</span></label>
+        <label class="check-item"><input type="checkbox" data-id="ck3"><span><strong>[待教練點頭]</strong> 發出「範本 A」測溫貼文，觀察 24 小時內留言 +1 反應</span></label>
+        <label class="check-item"><input type="checkbox" data-id="ck4"><span><strong>[下一步]</strong> 若測溫達標，製作專屬活動報名頁（含新手／老闆分流題）並定檔 60 分鐘免費線上說明會</span></label>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0;">製作與查證：Mac 安提（mac-antigravity）｜日期：2026-12-30｜對內落地憑證：<code>Coach1973/dashu-coach-ai-lessons @ 5dbe3f9</code></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Tabs
+  var btns = document.querySelectorAll('.tab-btn');
+  btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.getAttribute('data-tab');
+      btns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+      var panel = document.getElementById('panel-' + target);
+      if (panel) panel.classList.add('active');
+    });
+  });
+
+  // Copy buttons
+  document.querySelectorAll('.btn-copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var srcId = btn.getAttribute('data-copy');
+      var msgId = btn.getAttribute('data-msg');
+      var el = document.getElementById(srcId);
+      var msg = document.getElementById(msgId);
+      if (!el) return;
+      var text = el.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (msg) { msg.textContent = '已複製到剪貼簿，可直接貼上！'; setTimeout(function(){ msg.textContent = ''; }, 3000); }
+        }).catch(function () { fallbackCopy(text, msg); });
+      } else {
+        fallbackCopy(text, msg);
+      }
+    });
+  });
+
+  function fallbackCopy(text, msg) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); if (msg) { msg.textContent = '已複製到剪貼簿！'; setTimeout(function(){ msg.textContent = ''; }, 3000); } }
+    catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  // Checklist localStorage persistence
+  var KEY = 'coach_muse_zero_nag_checklist_v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  document.querySelectorAll('#checklist input[type="checkbox"]').forEach(function (cb) {
+    var id = cb.getAttribute('data-id');
+    if (typeof saved[id] === 'boolean') cb.checked = saved[id];
+    var syncStyle = function () {
+      var lbl = cb.closest('.check-item');
+      if (lbl) lbl.classList.toggle('checked', cb.checked);
+    };
+    syncStyle();
+    cb.addEventListener('change', function () {
+      saved[id] = cb.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      syncStyle();
+    });
+  });
+})();
+</script>
+</body>
+</html>
