@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>規則越多，為什麼沒有越聰明？｜賈維斯根源盤查</title>
+<style>
+  :root{--ink:#1f2a24;--sub:#4a5a50;--leaf:#1f6b45;--sun:#c9820a;--bg:#f6f3ea;--card:#fff;--line:#e2dccb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.75 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  nav{position:sticky;top:0;z-index:5;background:#123d28;color:#fff}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+  nav a{color:#fff;text-decoration:none;font-weight:700;font-size:22px}
+  .hero{background:linear-gradient(150deg,#174d32,#2a7d52);color:#fff;padding:48px 0 44px}
+  .hero h1{font-size:clamp(34px,7vw,56px);line-height:1.3;margin:0 0 14px}
+  .hero p{margin:0;font-size:22px}
+  .hero .date{margin-top:18px;font-size:20px;opacity:.9}
+  section{padding:40px 0 4px}
+  h2{font-size:30px;line-height:1.4;margin:0 0 18px;color:var(--leaf)}
+  h3{font-size:23px;margin:0 0 6px}
+  p{margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:14px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid .card{margin:0}
+  .flow{display:grid;gap:30px;grid-template-columns:1fr;margin:8px 0 6px}
+  .step{position:relative;background:var(--card);border:2px solid var(--leaf);border-radius:16px;padding:16px 18px;display:flex;gap:16px;align-items:center}
+  .step .ico{font-size:40px;line-height:1;flex:none}
+  .step b{display:block;font-size:22px;color:var(--leaf)}
+  .step + .step::before{content:"▼";position:absolute;top:-30px;left:36px;color:var(--sun);font-size:20px;line-height:28px}
+  ul,ol{margin:0 0 14px;padding-left:1.4em}
+  li{margin-bottom:6px}
+  .row{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+  .row .tag{flex:none;width:2em;text-align:center;font-size:26px}
+  .script{background:#fffaf0;border:2px dashed var(--sun);border-radius:16px;padding:22px}
+  .case{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 18px}
+  .case summary{cursor:pointer;font-weight:700;padding:14px 0}
+  .case ul{border-top:1px solid var(--line);padding-top:12px}
+  .who{margin-top:26px}
+  .scope{color:var(--sub);font-size:20px}
+  .say{background:#e7f3ec;border-radius:12px;padding:14px 18px;margin-top:12px}
+  footer{padding:36px 0 56px;color:var(--sub)}
+  .nw{white-space:nowrap}
+  p,li,h1,h2,h3{text-wrap:pretty;overflow-wrap:anywhere}
+  footer a{display:inline-block;color:var(--leaf);margin-right:18px;padding:4px 0}
+  footer span{display:block}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}.hero{padding:34px 0 32px}h2{font-size:26px}}
+
+  .hero p+p{margin-top:10px}
+  section{scroll-margin-top:60px}
+  .cmp .r{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+  .cmp b{display:block;color:var(--sub)} .cmp .r>div+div b{color:var(--leaf)}
+  .habit{display:flex;gap:18px;align-items:flex-start}.habit .n{flex:none;font-size:44px;line-height:1.1;font-weight:800;color:#b4552d}.habit p:last-child{margin-bottom:0}
+  .pics{margin-bottom:14px}.pics figure{margin:0}.pics svg{display:block;width:100%;max-width:380px;margin:0 auto}.pics figcaption{text-align:center;margin-top:8px}
+  .spell{border:3px solid var(--sun);background:#fffaf0;text-align:center;padding:26px 18px}.spell p{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.45;font-weight:800;color:var(--leaf)}.spell p>span{display:inline-block}
+  .stop{border-left:8px solid #b4552d}.tonight{border:3px solid var(--leaf)}
+  #skill{background:#13251b;color:#eef6f0;border-radius:14px;padding:20px;font:20px/1.7 ui-monospace,Menlo,"PingFang TC","Noto Sans TC",monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px}
+  #cp{font-family:inherit;font-size:20px;font-weight:700;line-height:1.2;background:var(--leaf);color:#fff;border:0;border-radius:12px;padding:14px 22px;margin:8px 0 12px;cursor:pointer}
+  @media (max-width:640px){.cmp .r{grid-template-columns:1fr}.habit{display:block}.habit .n{margin-bottom:4px}#skill{padding:16px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#top" id="brandTop">軍師獨立報告</a><a href="#ask">自檢 4 句</a></div></nav>
+<header class="hero" id="top"><div class="wrap">
+  <h1>規則越多，為什麼沒有越聰明？</h1>
+  <p>我查了您 8 個月、約 8,280 句原話，再對照近兩週每一次檢查紀錄。</p>
+  <p class="date">2026/12/30　Mac 軍師</p>
+</div></header>
+<main class="wrap">
+<section>
+  <h2>先講結論：不是您沒教好</h2>
+  <p>您講得夠清楚了。是我們把您的話，存成了不會起作用的樣子。</p>
+  <div class="card "><h3>1. 記的是事件，不是根源</h3><p>您 9/24 就說中了：「下次又出現另一個單獨的事件，犯的錯卻都一樣。」案例寫的是那一次發生什麼，換個樣子就對不上。</p></div>
+  <div class="card "><h3>2. 犯錯就加規則，沒有人負責刪</h3><p>光是 12 月，規則和案例的檔案就改了 127 次。記憶檔已經有 1,008 個，提到「開工」的檔就有 137 個。</p></div>
+  <div class="card "><h3>3. 自檢在問系統好不好，沒問您累不累</h3><p>今天中午自檢的結果是「紅燈 0 項」。同一時間，您正在問：「為什麼還要讓我解決這麼多本來就不應該由我解決的問題？」尺拿錯了，量再多次也沒用。</p></div>
+</section>
+<section>
+  <h2>數字怎麼說</h2>
+  <div class="cmp">
+    <div class="r"><div><b>規則這邊</b>案例從 6 月中的 24 個，增加到今天的 278 個</div><div><b>您這邊</b>帶著不滿的話，從 5 月約 6%，變成 12 月約 9.5%</div></div>
+    <div class="r"><div><b>前一週</b>您每說一句話，AI 平均耗 165 萬 token</div><div><b>這一週</b>256 萬 token，多了一半以上</div></div>
+    <div class="r"><div><b>前一週</b>最久的那一成任務，要 7.7 分鐘以上</div><div><b>這一週</b>要 17.3 分鐘以上</div></div>
+    <div class="r"><div><b>前一週</b>AI 有 33% 的動作在管系統自己</div><div><b>這一週</b>44%，其中有一部分是您交代要改的</div></div>
+  </div>
+  <p class="scope">不滿的比例是用關鍵字粗估，抽樣約六成抓得準，只能看方向。這不能證明是規則害的，但看得出來：加規則沒有讓您變輕鬆。</p>
+</section>
+<section>
+  <h2>為什麼一直繞圈</h2>
+  <div class="flow">
+    <div class="step"><span class="ico">😣</span><div><b>AI 犯錯，您糾正</b>您花時間把道理講清楚</div></div>
+    <div class="step"><span class="ico">📝</span><div><b>AI 寫一個案例，加一條規則</b>當下以為這樣就學會了</div></div>
+    <div class="step"><span class="ico">🚪</span><div><b>開新對話，AI 是全新的</b>開場只帶得進幾千字，278 案帶不進去</div></div>
+    <div class="step"><span class="ico">🔁</span><div><b>換個樣子又犯</b>規則對不上，於是再加一條，回到第一步</div></div>
+  </div>
+  <div class="say"><p>老實說，我不會自己長記性。每開一個新對話，我都像第一天上班。真正有用的只有兩種：<b>開場一定會讀到的那幾句話</b>，和<b>讓我想犯錯也犯不了的程式</b>。</p></div>
+</section>
+<section>
+  <h2>這些案例，其實只有 5 個根源</h2>
+  <p>我用程式粗分了讀得到的 235 段案例，四分之三落在這 5 個，其餘 59 段是單純的技術問題。</p>
+  <div class="row"><div class="tag">🎧</div><div><h3>聽錯意思、範圍抓錯（31 段）</h3><p>動手前先講一句：我要改哪裡、改成什麼。</p></div></div>
+  <div class="row"><div class="tag">👀</div><div><h3>沒親眼看，就說做好了（28 段）</h3><p>沒有證據，程式就不讓它過關。網頁這一塊今天早上已經上工。</p></div></div>
+  <div class="row"><div class="tag">🔒</div><div><h3>規則和檢查自己惹的禍（54 段）</h3><p>每次自檢都算擋對幾次。擋錯比擋對多，就拆掉。</p></div></div>
+  <div class="row"><div class="tag">🏓</div><div><h3>把事情丟回給您（35 段）</h3><p>您說「你們搞定」就夠了，其餘由 AI 自己判斷。</p></div></div>
+  <div class="row"><div class="tag">🚧</div><div><h3>幾台電腦、幾個對話框互相踩到（28 段）</h3><p>一件事只由一個對話框負責。檔案撞在一起時，由程式合併。</p></div></div>
+</section>
+<section id="ask">
+  <h2>自檢改問這 4 句</h2>
+  <p>舊版問的是心法有沒有一字不差、規則共幾個字、檢查程式有幾支，都在問系統自己。新的 4 句站在您這邊問：</p>
+  <div class="card habit"><div class="n">1</div><div><h3>教練這週，有沒有比上週輕鬆？</h3><p>看三個數字：每句話耗多少 token、最久的任務要幾分鐘、您問了幾次「好了沒」。</p></div></div>
+  <div class="card habit"><div class="n">2</div><div><h3>教練這週講了第二次的，是哪一件？</h3><p>找出它屬於 5 個根源的哪一個，去修根源，不再多開一個案例。</p></div></div>
+  <div class="card habit"><div class="n">3</div><div><h3>我們擋下來的，有幾次真的該擋？</h3><p>擋錯的比擋對的多，就把那道檢查拆掉。</p></div></div>
+  <div class="card habit"><div class="n">4</div><div><h3>如果今天重新開始，這條規則還會寫嗎？</h3><p>不會，就刪。每次自檢至少刪一條；刪不出來，就不准加新的。</p></div></div>
+  <p>另一個對話框正在改的新版自檢，已經開始數您的原話，等於做了第 1 句的一部分。其餘的等它做完，再併進同一支，不另外做一套。</p>
+</section>
+<section>
+  <h2>今天已經修好的</h2>
+  <div class="card "><h3>完整作品一覽，卡了 4 天</h3><p>兩台電腦都在改同一份清單，Mac 從 12/26 晚上起就推不上去，少了 10 件作品。現在 557 件都在線上，以後撞在一起會自動合併。</p></div>
+  <div class="card "><h3>健康檢查量錯硬碟</h3><p>它量到系統專用的區域，所以一直說「已用 32%」。真正放資料的地方已用 83%，剩 33 GB，低於您定的 50 GB。現在量對了，低於標準就會提醒。</p></div>
+</section>
+<section>
+  <h2>只等您一句同意</h2>
+  <p>有兩道鎖一直擋錯人。它們規定要您同意才能改，所以我沒有動。</p>
+  <div class="card stop"><h3>核心檔的鎖：改成只擋「真的要改檔」</h3><p>現在連打開來看都會被擋。上線 5 天擋了 24 次，我看得到內容的，沒有一次是要改核心檔。</p></div>
+  <div class="card stop"><h3>看圖的鎖：從每場 2 張，放寬到 6 張</h3><p>您要求桌機和手機都要親眼看過，改一次再複查就超過 2 張。照規矩做的一定被擋，兩週擋了 21 次。</p></div>
+</section>
+</main>
+<footer class="wrap">
+  <span>本網頁由 Claude AI 製作</span>
+  <a href="https://www.bymyway.com/" target="_blank" rel="noopener">出品人 大樹教練</a>
+  <a href="https://event.bymyway.com/curated/rongtree/" target="_blank" rel="noopener">友善連結 榮樹下</a>
+  <a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">顧問師天團・人才軍火庫</a>
+</footer>
+<script>document.getElementById('brandTop').onclick=function(e){e.preventDefault();scrollTo(0,0)};</script>
+<script>
+/* 大樹網頁「不斷詞＋不留孤字」小程式（2026-11-30 軍師）
+   直接整段貼進 index.html 最後的 <script> 裡（不要外連）。CSS 另外要有：
+   .nw{white-space:nowrap}
+   做的事：網頁打開時，把「數字＋單位、括號來源、書名、引號短語、英文詞組」包成不換行，
+   再用瀏覽器中文斷詞把兩字以上的詞包成不換行（詞語不拆），再把每段文字的最後 4 個字（結尾是標點就 5 個）黏在一起，避免最後一行只剩一兩個字。 */
+(function () {
+  var PAT = /\d{4}\/\d{1,2}(?:\/\d{1,2})?|(?:全球|全台|全國|亞洲|亞太)?第\s?\d+\s?(?:名|屆|期|位|次|梯)|(?:\d+\s?(?:金|銀|銅|佳作|優選|入選)\s?){2,}|\d[\d,.]*\s?(?:年代|年|月|日|位|名|家|張|間|屆|號|歲|萬|億|元|分鐘|小時|天|週|%|％|公里|公尺|個|項|場|次|人|件|本|部|座|所|期|堂|梯|席|樓|段|巷|弄)|[（(][^（）()]{1,12}[）)]|《[^《》]{1,16}》|「[^「」]{1,10}」|[A-Za-z][A-Za-z0-9.&'’\-]*(?:\s[A-Za-z0-9][A-Za-z0-9.&'’\-]*){0,3}/g;
+  var SKIP = 'script,style,noscript,textarea,input,select,code,pre,.nw,[data-no-nw]';
+  function wrapText(node) {
+    var t = node.nodeValue; PAT.lastIndex = 0; if (!PAT.test(t)) return; PAT.lastIndex = 0;
+    var f = document.createDocumentFragment(), last = 0, m;
+    while ((m = PAT.exec(t))) {
+      if (m[0].length < 2) continue;
+      f.appendChild(document.createTextNode(t.slice(last, m.index)));
+      var s = document.createElement('span'); s.className = 'nw'; s.textContent = m[0]; f.appendChild(s);
+      last = m.index + m[0].length;
+    }
+    f.appendChild(document.createTextNode(t.slice(last)));
+    node.parentNode.replaceChild(f, node);
+  }
+  var root = document.querySelector('main') || document.body;
+  // 前置：flex／grid 的容器裡，每一段文字本來就是「一個項目」；後面會把文字切成很多小塊，會變成很多項目、中間多出間距。
+  // 所以先把這種容器底下的每段文字各包一層 span，保持原本「一段文字＝一個項目」。
+  root.querySelectorAll('*').forEach(function (el) {
+    if (el.closest(SKIP) || !/flex|grid/.test(getComputedStyle(el).display)) return;
+    [].slice.call(el.childNodes).forEach(function (c) {
+      if (c.nodeType === 3 && c.nodeValue.trim()) { var w0 = document.createElement('span'); c.parentNode.replaceChild(w0, c); w0.appendChild(c); }
+    });
+  });
+  var list = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) if (n.nodeValue.trim() && !n.parentElement.closest(SKIP)) list.push(n);
+  list.forEach(wrapText);
+  // 段尾防孤字：p、li、h1～h4、figcaption、dd、blockquote 的最後一個文字節點
+  root.querySelectorAll('p,li,h1,h2,h3,h4,figcaption,dd,blockquote').forEach(function (el) {
+    if (el.closest(SKIP) || el.textContent.trim().length < 10) return;
+    var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), lastNode = null, x;
+    while ((x = tw.nextNode())) if (x.nodeValue.trim() && !x.parentElement.closest('.nw')) lastNode = x;
+    if (!lastNode) return;
+    var v = lastNode.nodeValue.replace(/\s+$/, ''), k = /[，。、；：！？」』）]$/.test(v) ? 5 : 4;
+    if (v.length <= k) return;
+    var s = document.createElement('span'); s.className = 'nw'; s.textContent = v.slice(-k);
+    lastNode.nodeValue = v.slice(0, -k); lastNode.parentNode.insertBefore(s, lastNode.nextSibling);
+  });
+  // 詞語不拆（2026-12-03 加）：用瀏覽器內建中文斷詞，在「詞與詞之間」放可換行位置（<wbr>），
+  // 並對該段文字開 word-break:keep-all（只在詞與詞之間換行），所以「音樂會」「協會」不會被行尾切成兩半。
+  // 不用包成不換行的 span（實測相鄰 span 會黏成一長串、手機畫面被撐破）。瀏覽器沒有 Intl.Segmenter 時自動略過。
+  if (window.Intl && Intl.Segmenter) {
+    var st = document.createElement('style'); st.textContent = '.kz{word-break:keep-all;overflow-wrap:anywhere}'; document.head.appendChild(st);
+    var sg = new Intl.Segmenter('zh-Hant', { granularity: 'word' }), CJK = /[\u4e00-\u9fff]/;
+    var tw2 = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L2 = [], q;
+    while ((q = tw2.nextNode())) if (CJK.test(q.nodeValue) && !q.parentElement.closest(SKIP + ',[aria-hidden="true"]')) L2.push(q);
+    L2.forEach(function (node) {
+      var f = document.createDocumentFragment(), prevWord = false, any = false;
+      for (var it of sg.segment(node.nodeValue)) {
+        var isW = it.isWordLike && CJK.test(it.segment);
+        if (isW && prevWord) { f.appendChild(document.createElement('wbr')); any = true; }
+        f.appendChild(document.createTextNode(it.segment)); prevWord = isW;
+      }
+      if (any) { var par = node.parentNode; par.replaceChild(f, node); par.classList.add('kz'); }
+    });
+  }
+})();
+
+</script>
+</body>
+</html>
