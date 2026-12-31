@@ -648,7 +648,7 @@ Muse，我是大樹教練。
 6. 圖裡不放文字、數字、浮水印、商標。
 7. 每張圖自己親眼看過：主題對、畫風一致、沒怪手怪臉、穿著得體、沒亂碼字。不合格就重出。
 8. 壓縮後放 images/，檔名用 IMG 編號（images/IMG-001.webp），相對路徑。
-9. 每個出圖位置寫成 <img data-slot="IMG-001" src="images/IMG-001.webp" alt="一句話描述">。
+9. 每個出圖位置寫成 <img data-slot="IMG-001" src="images/IMG-001.webp" alt="一句話描述">。真實照片要在同一個 <img> 再加 data-photo="real"（例：<img data-photo="real" data-slot="IMG-001" …>），上架檢查才會算成真照；插畫、示意圖、AI 圖不准加。
 10. 出圖清單也放進 ZIP：prompts.html（每條可單獨複製、整份可一鍵複製，最後把 JSON 陣列放在 <pre> 裡）＋ images.json（id、file、section、type、ratio、ref、prompt、caption、alt）。
 11. 回報說實話：出了幾張、重出幾張。
 

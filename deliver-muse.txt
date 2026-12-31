@@ -25,7 +25,7 @@
 6. 圖裡不放文字、數字、浮水印、商標。海報、EDM 上的課名、日期、價格由網頁排版疊上去。
 7. 出好的每一張圖自己親眼看過：主題對、畫風一致、沒有怪手怪臉、穿著得體、沒有亂碼字。不合格就重出，再放進網頁。
 8. 放進網頁前先壓縮（長邊 1000px、webp、單張 300KB 以下），放在 images/，檔名用 IMG 編號（例：images/IMG-001.webp），網頁用相對路徑。原始大圖不放進 ZIP。
-9. 每個出圖位置寫成 <img data-slot="IMG-001" src="images/IMG-001.webp" alt="一句話描述">，編號跟清單一致（以後要換圖，工具會照這個編號換）。
+9. 每個出圖位置寫成 <img data-slot="IMG-001" src="images/IMG-001.webp" alt="一句話描述">，編號跟清單一致（以後要換圖，工具會照這個編號換）。真實照片要在同一個 <img> 再加 data-photo="real"（例：<img data-photo="real" data-slot="IMG-001" …>），上架檢查才會算成真照；插畫、示意圖、AI 圖不准加。
 10. 出圖清單也放進 ZIP：prompts.html（每條可單獨複製、整份可一鍵複製，最後把 JSON 陣列原樣放在 <pre> 裡）＋ images.json（欄位：id、file、section、type、ratio、ref、prompt、caption、alt）。
 11. 回報時說實話：這次一共出了幾張圖、有沒有重出。
 
