@@ -52,7 +52,7 @@
 A：https://coach1973.github.io/bigtree-web-guide/a-brand.txt
 B：https://coach1973.github.io/bigtree-web-guide/b-course.txt
 C：https://coach1973.github.io/bigtree-web-guide/c-assoc.txt
-3. 特效庫 62 招，每頁至少用 20 項（做到挑特效那一步再讀）：https://coach1973.github.io/bigtree-web-guide/effects.txt
+3. 特效庫 70 招，每頁至少用 20 項（做到挑特效那一步再讀）：https://coach1973.github.io/bigtree-web-guide/effects.txt
 4. 教練明講時才讀的選配 SOP（見上面）
 5. 交付方式，二選一（依第 1 題）：
 TAVA：https://coach1973.github.io/bigtree-web-guide/deliver-tava.txt
